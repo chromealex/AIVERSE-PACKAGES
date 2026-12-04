@@ -101,12 +101,12 @@
         {
           "platform": "macOS · Apple Silicon",
           "target": "darwin-arm64",
-          "version": "1.5.2",
+          "version": "1.5.3",
           "archive": "MedicalSDK-macOS-arm64.zip",
-          "size": 8328927,
-          "sha256": "7f14c2992f6a177e8d23ce279d1302214a0ca7529d45dc59bedc83740ce7ee7b",
-          "release": "https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2",
-          "url": "https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.2/MedicalSDK-macOS-arm64.zip"
+          "size": 7965515,
+          "sha256": "83bee788e57e5f7713dddf3b3b2bb5c53443d04c62f5dab044d6e3bda607e59a",
+          "release": "https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.3",
+          "url": "https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip"
         }
       ]
     },
@@ -118,7 +118,14 @@
       "status": "development",
       "summary": {
         "en": "A hospital digital twin for simulating ward calls, equipment tracking and shift handovers.",
-        "ru": "Цифровой двойник больницы для моделирования вызовов, перемещения оборудования и передачи смены."
+        "ru": "Цифровой двойник больницы для моделирования вызовов, перемещения оборудования и передачи смены.",
+        "de": "Ein digitaler Zwilling des Krankenhauses zur Simulation von Stationsrufen, Gerätebewegungen und Schichtübergaben.",
+        "es": "Gemelo digital de un hospital para simular llamadas de pacientes, movimientos de equipos y cambios de turno.",
+        "fr": "Jumeau numérique d’un hôpital pour simuler les appels, les déplacements du matériel et les relèves.",
+        "pt-BR": "Gêmeo digital de um hospital para simular chamados, movimentação de equipamentos e passagem de plantão.",
+        "ja": "病棟での呼び出し、機器の移動、勤務の引き継ぎをシミュレーションする病院のデジタルツインです。",
+        "ko": "병동 호출, 장비 이동, 근무 인수인계를 시뮬레이션하는 병원 디지털 트윈입니다.",
+        "zh-CN": "医院数字孪生，用于模拟病房呼叫、设备移动和交接班。"
       },
       "requires": [
         "medical-sdk"

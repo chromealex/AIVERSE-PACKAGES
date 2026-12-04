@@ -6,7 +6,14 @@
   "status": "development",
   "summary": {
     "en": "A hospital digital twin for simulating ward calls, equipment tracking and shift handovers.",
-    "ru": "Цифровой двойник больницы для моделирования вызовов, перемещения оборудования и передачи смены."
+    "ru": "Цифровой двойник больницы для моделирования вызовов, перемещения оборудования и передачи смены.",
+    "de": "Ein digitaler Zwilling des Krankenhauses zur Simulation von Stationsrufen, Gerätebewegungen und Schichtübergaben.",
+    "es": "Gemelo digital de un hospital para simular llamadas de pacientes, movimientos de equipos y cambios de turno.",
+    "fr": "Jumeau numérique d’un hôpital pour simuler les appels, les déplacements du matériel et les relèves.",
+    "pt-BR": "Gêmeo digital de um hospital para simular chamados, movimentação de equipamentos e passagem de plantão.",
+    "ja": "病棟での呼び出し、機器の移動、勤務の引き継ぎをシミュレーションする病院のデジタルツインです。",
+    "ko": "병동 호출, 장비 이동, 근무 인수인계를 시뮬레이션하는 병원 디지털 트윈입니다.",
+    "zh-CN": "医院数字孪生，用于模拟病房呼叫、设备移动和交接班。"
   },
   "requires": [
     "medical-sdk"
