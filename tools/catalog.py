@@ -297,11 +297,77 @@ def check_package(folder: Path, m: dict, seen: dict, index: dict) -> list[str]:
     return err
 
 
+def studio_plugins():
+    """Index only metadata. Binaries and release tags belong to the plugin repo."""
+    rows = {}
+    for path in sorted((ROOT / 'plugins').glob('*/plugin.json')):
+        item = read_json(path)
+        key = path.parent.name
+        def require(condition, field):
+            if not condition:
+                raise ValueError(f'plugins/{key}: invalid {field}')
+        require(isinstance(item, dict) and item.get('schema') == 1 and
+                item.get('id') == key and ID_RE.fullmatch(key), 'identity')
+        repo = item.get('repository', '')
+        require(isinstance(repo, str) and re.fullmatch(r'https://github\.com/[\w-]+/[\w-][\w.-]*', repo, re.ASCII), 'repository')
+        require(isinstance(item.get('title'), str) and item['title'].strip(), 'title')
+        for field in ('summary', 'note'):
+            if field == 'note' and field not in item:
+                continue
+            values = item.get(field)
+            require(isinstance(values, dict) and 'en' in values and
+                    all(isinstance(v, str) and v.strip() for v in values.values()), field)
+        if 'preview' in item:
+            name = item['preview']
+            require(isinstance(name, str) and re.fullmatch(r'preview\.(png|jpe?g|webp)', name), 'preview')
+            image = path.parent / name
+            require(image.is_file() and 0 < image.stat().st_size <= MAX_PREVIEW, 'preview size')
+            item['preview'] = f'{RAW}/plugins/{key}/{name}'
+        deps = item.get('requires')
+        require(isinstance(deps, list) and all(isinstance(d, str) for d in deps)
+                and len(set(deps)) == len(deps), 'requires')
+        builds = item.get('builds')
+        require(isinstance(builds, list) and item.get('status') ==
+                ('released' if builds else 'development'), 'release state')
+        targets = set()
+        for b in builds:
+            require(isinstance(b, dict) and all(isinstance(b.get(k), str) and b[k]
+                    for k in ('target', 'platform', 'version', 'archive', 'sha256')), 'build')
+            require(b['target'] not in targets and VERSION_RE.fullmatch(b['version'])
+                    and re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.zip', b['archive'])
+                    and re.fullmatch('[a-f0-9]{64}', b['sha256'])
+                    and type(b.get('size')) is int and b['size'] > 0, 'artifact')
+            targets.add(b['target'])
+            tag = 'v' + b['version']
+            b['release'] = f'{repo}/releases/tag/{tag}'
+            b['url'] = f"{repo}/releases/download/{tag}/{b['archive']}"
+        rows[key] = item
+
+    ordered = {}
+    def visit(key, stack):
+        if key in ordered:
+            return
+        if key not in rows or key in stack:
+            raise ValueError(f'Unknown or cyclic plugin dependency: {key}')
+        for dependency in rows[key]['requires']:
+            visit(dependency, stack | {key})
+            if rows[key]['builds'] and not rows[dependency]['builds']:
+                raise ValueError(f'{key} requires unreleased {dependency}')
+        ordered[key] = rows[key]
+    for key in rows:
+        visit(key, set())
+    return list(ordered.values())
+
+
 def check_all() -> list[str]:
     index = read_json(INDEX, {'schema': SCHEMA, 'packages': []})
     seen, errors = {}, []
     for folder, m in packages():
         errors += check_package(folder, m, seen, index)
+    try:
+        studio_plugins()
+    except ValueError as error:
+        errors.append(str(error))
     stray = [p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith('.')
              and p.name not in CATEGORIES and p.name not in ('tools', 'docs')]
     for p in stray:
@@ -576,6 +642,7 @@ def write_index(new_versions: dict) -> dict:
     index = {'schema': SCHEMA, 'repo': f'https://github.com/{REPO}', 'pages': PAGES,
              'languages': ['en', *LANGS],
              'categories': [dict(id=k, **v) for k, v in CATEGORIES.items()],
+             'plugins': studio_plugins(),
              'packages': sorted(out, key=lambda p: (p['category'], p['id']))}
     write_json(INDEX, index)
     return index

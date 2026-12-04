@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "hospital-sdk",
+  "title": "Hospital SDK",
+  "repository": "https://github.com/chromealex/AIVERSE-SDK-Hospital",
+  "status": "development",
+  "summary": {
+    "en": "A hospital digital twin for simulating ward calls, equipment tracking and shift handovers.",
+    "ru": "Цифровой двойник больницы для моделирования вызовов, перемещения оборудования и передачи смены."
+  },
+  "requires": [
+    "medical-sdk"
+  ],
+  "builds": []
+}

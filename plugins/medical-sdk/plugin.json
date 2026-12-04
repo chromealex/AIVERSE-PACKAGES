@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "medical-sdk",
+  "title": "Medical SDK",
+  "repository": "https://github.com/chromealex/AIVERSE-SDK-Medical",
+  "status": "released",
+  "summary": {
+    "de": "Erkunde die Anatomie in 3D, untersuche Volumendaten und analysiere Simulationen auf einer Zeitleiste.",
+    "en": "Explore anatomy in 3D, inspect medical volumes and review simulations on a timeline.",
+    "es": "Estudia anatomía en 3D, examina volúmenes médicos y revisa simulaciones en una línea de tiempo.",
+    "fr": "Explorez l’anatomie en 3D, examinez des volumes médicaux et suivez vos simulations sur une chronologie.",
+    "ja": "3D で人体の構造を学び、医用ボリュームデータを調べ、タイムラインでシミュレーションを振り返れます。",
+    "ko": "3D로 인체 구조를 학습하고 의료 볼륨 데이터를 살펴보며 타임라인에서 시뮬레이션을 검토하세요.",
+    "pt-BR": "Explore a anatomia em 3D, examine volumes médicos e analise simulações em uma linha do tempo.",
+    "ru": "Изучайте анатомию в 3D, просматривайте объёмные данные и разбирайте ход симуляции по временной шкале.",
+    "zh-CN": "探索三维人体解剖结构，查看医学体数据，并在时间轴上回顾模拟过程。"
+  },
+  "note": {
+    "de": "Python 3.9+ · Für Lehrzwecke. Das Mac-Paket ist nicht notarisiert.",
+    "en": "Python 3.9+ · For education. The Mac package is not notarized.",
+    "es": "Python 3.9+ · Uso educativo. El paquete para Mac no está notarizado.",
+    "fr": "Python 3.9+ · Usage pédagogique. Le paquet Mac n’est pas notarié.",
+    "ja": "Python 3.9+ · 教育用です。Mac 版は公証されていません。",
+    "ko": "Python 3.9+ · 교육용입니다. Mac 패키지는 공증을 받지 않았습니다.",
+    "pt-BR": "Python 3.9+ · Uso educacional. O pacote para Mac não foi notarizado.",
+    "ru": "Python 3.9+ · Для обучения. Пакет для Mac без нотариализации.",
+    "zh-CN": "Python 3.9+ · 仅供教学。Mac 软件包未经 Apple 公证。"
+  },
+  "credit": "BodyParts3D © The Database Center for Life Science · CC BY 4.0",
+  "preview": "preview.png",
+  "requires": [],
+  "builds": [
+    {
+      "platform": "macOS · Apple Silicon",
+      "target": "darwin-arm64",
+      "version": "1.5.2",
+      "archive": "MedicalSDK-macOS-arm64.zip",
+      "size": 8328927,
+      "sha256": "7f14c2992f6a177e8d23ce279d1302214a0ca7529d45dc59bedc83740ce7ee7b"
+    }
+  ]
+}

@@ -106,6 +106,27 @@ def main():
         assert acc['archive']['url'].endswith('/demo-more@1.0.0/demo-more-1.0.0.zip'), acc
         assert [e for e in catalog.check_all() if 'top-level' not in e] == []
         shutil.rmtree(pr)
+        # A native Studio plugin points at its own releases. It never
+        # enters the package archive pipeline or changes template counts.
+        plugin = root / 'plugins' / 'demo-plugin' / 'plugin.json'
+        plugin.parent.mkdir(parents=True)
+        listing = dict(schema=1, id='demo-plugin', title='Demo', summary={'en': 'Sample'},
+                       repository='https://github.com/owner/plugin', status='development',
+                       builds=[], requires=[])
+        catalog.write_json(plugin, listing)
+        assert catalog.studio_plugins() == [listing]
+        listing.update(status='released', builds=[dict(platform='macOS', target='darwin-arm64',
+                       archive='Demo.zip', size=1024, sha256='0'*64, version='1.0.0')])
+        catalog.write_json(plugin, listing)
+        indexed = catalog.write_index({})
+        assert indexed['plugins'][0]['builds'][0]['url'] == 'https://github.com/owner/plugin/releases/download/v1.0.0/Demo.zip'
+        assert all(p['id'] != listing['id'] for p in indexed['packages'])
+        for patch in (dict(requires=['demo-plugin']), dict(requires=['missing']),
+                      dict(repository='https://other.example/a/b'), dict(builds=[]),
+                      dict(builds=[dict(listing['builds'][0], archive='../test.zip')])):
+            catalog.write_json(plugin, dict(listing, **patch))
+            assert any('plugin' in e.lower() for e in catalog.check_all()), patch
+        plugin.unlink()
     print('catalog self-test: ok')
 
 

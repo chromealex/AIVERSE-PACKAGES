@@ -1,5 +1,7 @@
 # Пакеты AIVERSE
 
+[Плагины Studio](plugins/README.md) · Репозитории плагинов и ссылки на выпуски.
+
 [English](README.md) · **Русский** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 Каталог дополнительного контента для движка [AIVERSE](https://github.com/chromealex/AIVERSE):
