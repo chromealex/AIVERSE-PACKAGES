@@ -78,3 +78,33 @@ A package may use files of a package it depends on instead of carrying copies (r
 once"): a model pack refers to the textures of the material package with a relative path from its
 mount, e.g. `../../../materials/terrain/textures/rock_basecolor_repeat.png` from `models/terraweave/rocks`.
 `aiverse_pkg.py add` installs content dependencies into the project first (engine 3.1.0+).
+
+## Studio plugins (plugin.json)
+
+Native Studio plugins live in their own repositories; `plugins/<id>/plugin.json` holds only the
+catalog listing (steps: [plugins/README.md](../plugins/README.md)). `index.json` repeats every listing in
+its `plugins` array, with `preview` turned into an absolute URL and `url`/`release` added to each build.
+
+| Field | Meaning |
+|---|---|
+| `schema`, `id` | `1`; `id` equals the folder name |
+| `title` | plugin name, kept in its original capitalisation |
+| `repository` | `https://github.com/<owner>/<repo>` — the plugin's source repository and its GitHub Releases |
+| `status`, `builds` | `development` with `[]`, or `released` with `{target, platform, version, archive, size, sha256}` per build |
+| `summary`, `note` | `{"en": …, "ru": …, …}`; `en` is required, `note` is optional |
+| `credit` | optional attribution line |
+| `preview` | optional `preview.png/jpg/webp` in the listing folder (≤ 1 MB) |
+| `logo` | optional plugin symbol for light backgrounds: an `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>.svg` or `.png` URL in the **same repository** as `repository`. Pin `<ref>` to a release tag or a commit (it is one path segment, so a branch with `/` is not accepted). No query string, fragment or `.`/`..` segments |
+| `logo-dark` | optional variant of `logo` for dark backgrounds, same rules; only together with `logo` |
+| `requires` | IDs of other plugins it needs; a released plugin may only require released ones |
+
+The logo is the plugin **symbol** from the AIVERSE brand pack (`AIVERSE/Plugins/`, brand guide
+pp. 6–7): the square SVG canvas of the plugin templates (`viewBox="-7 -43 86 86"`, the symbol fills
+about 80 % of it, e.g. `docs/brand/icon-on-light.svg` / `icon-on-dark.svg` of the plugin repository).
+The website's plugin card shows it left of the plugin name at 1.7 cap heights of the name; a card
+without `logo` is unchanged. Do not put the full signature (symbol + name) here: the card already prints the name.
+
+```json
+"logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-Medical/v1.5.3/docs/brand/icon-on-light.svg",
+"logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-Medical/v1.5.3/docs/brand/icon-on-dark.svg"
+```

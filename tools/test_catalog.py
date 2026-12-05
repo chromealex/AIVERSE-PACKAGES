@@ -123,9 +123,26 @@ def main():
         assert all(p['id'] != listing['id'] for p in indexed['packages'])
         for patch in (dict(requires=['demo-plugin']), dict(requires=['missing']),
                       dict(repository='https://other.example/a/b'), dict(builds=[]),
-                      dict(builds=[dict(listing['builds'][0], archive='../test.zip')])):
+                      dict(builds=[dict(listing['builds'][0], archive='../test.zip')]),
+                      dict(logo='https://raw.githubusercontent.com/other/plugin/v1.0.0/logo.svg'),
+                      dict(logo='http://raw.githubusercontent.com/owner/plugin/v1.0.0/logo.svg'),
+                      dict(logo='https://raw.githubusercontent.com/owner/plugin/v1.0.0/logo.gif'),
+                      dict(logo='https://raw.githubusercontent.com/owner/plugin/v1.0.0/logo.svg?x=.png'),
+                      dict(logo='https://raw.githubusercontent.com/owner/plugin/v1.0.0/logo.svg#.png'),
+                      dict(logo='https://raw.githubusercontent.com/owner/plugin/v1.0.0/../x/logo.svg'),
+                      dict(logo='https://raw.githubusercontent.com@evil.example/owner/plugin/v1/logo.svg'),
+                      dict(logo='https://github.com/owner/plugin/blob/v1.0.0/logo.svg'),
+                      dict(logo=['https://raw.githubusercontent.com/owner/plugin/v1.0.0/logo.svg']),
+                      {'logo-dark': 'https://raw.githubusercontent.com/owner/plugin/v1.0.0/logo-dark.svg'}):
             catalog.write_json(plugin, dict(listing, **patch))
-            assert any('plugin' in e.lower() for e in catalog.check_all()), patch
+            assert any('plugin' in e.lower() and 'top-level' not in e for e in catalog.check_all()), patch
+        # Optional logo in the plugin's own repository, light and dark variants, carried into the index.
+        logos = {'logo': 'https://raw.githubusercontent.com/owner/Plugin/v1.0.0/docs/brand/icon-on-light.svg',
+                 'logo-dark': 'https://raw.githubusercontent.com/owner/plugin/0123abc/docs/brand/icon-on-dark.png'}
+        catalog.write_json(plugin, dict(listing, **logos))
+        assert [e for e in catalog.check_all() if 'top-level' not in e] == []
+        indexed = catalog.write_index({})
+        assert {k: indexed['plugins'][0][k] for k in logos} == logos
         plugin.unlink()
     print('catalog self-test: ok')
 

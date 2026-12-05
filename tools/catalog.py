@@ -297,6 +297,22 @@ def check_package(folder: Path, m: dict, seen: dict, index: dict) -> list[str]:
     return err
 
 
+# Plugin logo: a file of the plugin's own repository on raw.githubusercontent.com, pinned to a tag or commit
+# (one path segment, no "/" in the ref), SVG or PNG. No query, fragment, port, user info or dot segments.
+PLUGIN_LOGO_RE = re.compile(r'https://raw\.githubusercontent\.com/([\w-]+)/([\w.-]+)/([\w.-]+)/'
+                            r'((?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:svg|png))', re.ASCII)
+
+
+def plugin_logo_ok(url, repository: str) -> bool:
+    match = isinstance(url, str) and len(url) <= 300 and PLUGIN_LOGO_RE.fullmatch(url)
+    if not match:
+        return False
+    owner, name, ref, path = match.groups()
+    if any(part in ('.', '..') for part in [name, ref] + path.split('/')):
+        return False
+    return f'https://github.com/{owner}/{name}'.lower() == repository.lower()
+
+
 def studio_plugins():
     """Index only metadata. Binaries and release tags belong to the plugin repo."""
     rows = {}
@@ -317,6 +333,10 @@ def studio_plugins():
             values = item.get(field)
             require(isinstance(values, dict) and 'en' in values and
                     all(isinstance(v, str) and v.strip() for v in values.values()), field)
+        for field in ('logo', 'logo-dark'):
+            if field in item:
+                require(plugin_logo_ok(item[field], repo), field)
+        require('logo' in item or 'logo-dark' not in item, 'logo-dark without logo')
         if 'preview' in item:
             name = item['preview']
             require(isinstance(name, str) and re.fullmatch(r'preview\.(png|jpe?g|webp)', name), 'preview')

@@ -3,6 +3,8 @@
   "id": "medical-sdk",
   "title": "Medical SDK",
   "repository": "https://github.com/chromealex/AIVERSE-SDK-Medical",
+  "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-Medical/v1.5.3/docs/brand/icon-on-light.svg",
+  "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-Medical/v1.5.3/docs/brand/icon-on-dark.svg",
   "status": "released",
   "summary": {
     "de": "Erkunde die Anatomie in 3D, untersuche Volumendaten und analysiere Simulationen auf einer Zeitleiste.",
