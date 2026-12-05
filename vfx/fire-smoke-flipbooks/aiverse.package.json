@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "id": "fire-smoke-flipbooks",
+  "version": "1.0.0",
+  "kind": "content",
+  "category": "vfx",
+  "title": "Fire and smoke flipbooks (full resolution)",
+  "title-ru": "Атласы огня и дыма (полное разрешение)",
+  "summary": "Three CC0 flipbooks at full source resolution: tall flame 16x4, fireball 8x8, wispy smoke 8x8.",
+  "summary-ru": "Три CC0-атласа в полном исходном разрешении: высокое пламя 16x4, огненный шар 8x8, дым 8x8.",
+  "description": "Full-resolution versions of the engine's PHYSIS fire and smoke sheets (Unity free VFX flipbooks, CC0) with a per-frame edge fade. They left the engine in December 2026; the engine keeps the half-resolution sheets its built-in effects use. Installs into fx/flipbooks; a SpectraFX SpriteOutput names a sheet as fx/flipbooks/<file>.",
+  "description-ru": "Версии листов огня и дыма PHYSIS из движка в полном разрешении (бесплатные VFX-атласы Unity, CC0) с затуханием краёв кадра. Ушли из движка в декабре 2026; в движке остались листы половинного разрешения для встроенных эффектов. Ставятся в fx/flipbooks; SpriteOutput SpectraFX называет лист fx/flipbooks/<файл>.",
+  "license": "CC0-1.0",
+  "minEngine": "3.1.0",
+  "official": true,
+  "authors": [
+    "AIVERSE"
+  ],
+  "homepage": "https://github.com/chromealex/AIVERSE",
+  "tags": [
+    "vfx",
+    "flipbook",
+    "fire",
+    "smoke",
+    "spectrafx",
+    "physis"
+  ],
+  "provides": {
+    "textures": [
+      "fireball_full_8x8.png",
+      "flame_tall_full_16x4.png",
+      "smoke_full_8x8.png"
+    ]
+  },
+  "install": {
+    "mount": "fx/flipbooks"
+  },
+  "previews": [
+    "preview.jpg"
+  ],
+  "source": {
+    "repo": "chromealex/AIVERSE",
+    "commit": "a070a063742cf1b4f426e6e8efa381f80b9a6855",
+    "path": "catalog-payload/fire-smoke-flipbooks"
+  }
+}
