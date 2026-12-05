@@ -385,6 +385,12 @@
       "category": "textures",
       "path": "textures/vegetation-pbr-sources",
       "official": true
+    },
+    {
+      "id": "fire-smoke-flipbooks",
+      "category": "vfx",
+      "path": "vfx/fire-smoke-flipbooks",
+      "official": true
     }
   ]
 }

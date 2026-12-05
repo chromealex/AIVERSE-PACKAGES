@@ -1,0 +1,18 @@
+{
+  "id": "fire-smoke-flipbooks",
+  "latest": "1.0.0",
+  "versions": {
+    "1.0.0": {
+      "url": "https://github.com/chromealex/AIVERSE-PACKAGES/releases/download/fire-smoke-flipbooks@1.0.0/fire-smoke-flipbooks-1.0.0.zip",
+      "sha256": "bcc70aca86d763532445651c45fee146ff917ca01c7739b619915c75c5b4d8c4",
+      "size": 5196612,
+      "minEngine": "3.1.0",
+      "files": 5,
+      "unpackedSize": 5198188
+    }
+  },
+  "previews": [
+    "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/vfx/fire-smoke-flipbooks/preview.jpg"
+  ],
+  "readme": "https://github.com/chromealex/AIVERSE-PACKAGES/blob/main/vfx/fire-smoke-flipbooks/README.md"
+}
