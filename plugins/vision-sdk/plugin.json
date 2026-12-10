@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "vision-sdk",
+  "title": "Vision SDK",
+  "repository": "https://github.com/chromealex/AIVERSE-Vision-SDK",
+  "status": "development",
+  "preview": "preview.png",
+  "summary": {
+    "en": "Review parcel counts, annotate datasets and match object IDs across synchronized camera views in Multi-Camera Desk.",
+    "ru": "Подсчёт посылок, разметка датасетов и общие номера объектов на синхронизированных записях с разных камер в Multi-Camera Desk.",
+    "de": "Pakete zählen, Datensätze annotieren und Objekt-IDs in Multi-Camera Desk über synchronisierte Kameraansichten hinweg abgleichen.",
+    "es": "Cuenta paquetes, anota conjuntos de datos y unifica los identificadores de objetos entre cámaras sincronizadas con Multi-Camera Desk.",
+    "fr": "Comptez les colis, annotez des jeux de données et associez les identifiants des objets entre les vues synchronisées dans Multi-Camera Desk.",
+    "pt-BR": "Conte encomendas, anote conjuntos de dados e associe identificadores de objetos entre câmeras sincronizadas no Multi-Camera Desk.",
+    "ja": "荷物の計数、データセットのアノテーション、Multi-Camera Desk での同期した複数のカメラ映像にまたがる物体 ID の照合ができます。",
+    "ko": "소포 수를 확인하고 데이터셋에 주석을 달며 Multi-Camera Desk에서 동기화된 카메라 영상 간에 객체 ID를 연결합니다.",
+    "zh-CN": "统计包裹数量、标注数据集，并在 Multi-Camera Desk 中为多路同步视频里的同一物体匹配统一编号。"
+  },
+  "note": {
+    "en": "Open Multi-Camera-Desk.html from the repository. Parcel detection is built in. Other categories use imported JSON detections.",
+    "ru": "Откройте Multi-Camera-Desk.html из репозитория. Для посылок есть встроенный детектор, для других категорий загрузите детекции в JSON.",
+    "de": "Multi-Camera-Desk.html aus dem Repository öffnen. Die Paketerkennung ist integriert. Für andere Kategorien Erkennungen als JSON importieren.",
+    "es": "Abre Multi-Camera-Desk.html desde el repositorio. La detección de paquetes está integrada. Para otras categorías, importa detecciones en JSON.",
+    "fr": "Ouvrez Multi-Camera-Desk.html depuis le dépôt. La détection des colis est intégrée. Importez les détections des autres catégories au format JSON.",
+    "pt-BR": "Abra Multi-Camera-Desk.html no repositório. A detecção de encomendas é integrada. Para outras categorias, importe detecções em JSON.",
+    "ja": "リポジトリの Multi-Camera-Desk.html を開きます。荷物検出は内蔵されています。ほかのカテゴリは検出結果を JSON で読み込みます。",
+    "ko": "저장소의 Multi-Camera-Desk.html을 여세요. 소포 감지기는 내장되어 있습니다. 다른 범주는 JSON 감지 결과를 가져오세요.",
+    "zh-CN": "请打开仓库中的 Multi-Camera-Desk.html。内置包裹检测器，其他类别需导入 JSON 检测结果。"
+  },
+  "requires": [],
+  "builds": []
+}
