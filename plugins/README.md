@@ -10,4 +10,12 @@ Each plugin has its own source repository and GitHub Releases. Store only its li
 
 ## Vision SDK
 
-[Download Vision SDK 0.7.0](https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.0/Vision-SDK-0.7.0.zip). Extract the ZIP into the StudioPlugins user directory. Open Plugin Manager, click Reload installed, then Open Vision SDK. Requires the generic aiverse-panel-1 loader. Training is separate. The 3D demo is independent of the video.
+Vision SDK is a computer vision toolkit for video analysis, multi-camera matching and dataset annotation. Compare recordings, inspect frame rate and dropped frames, and match objects across two views.
+
+Import timestamped detections for any category as JSON. Draw outlines on photos, create classes and export annotations. The built-in detector covers parcels. The traffic example uses an external model.
+
+[Download 0.7.1](https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.1/Vision-SDK-0.7.1.zip) · Studio aiverse-panel-1
+
+[Motorway A40](https://commons.wikimedia.org/wiki/File:Motorway_A40_-_on_bridge_above_the_traffic.webm) · Kathinka Engels, Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · resized frames with vehicle detections and English labels.
+
+[SLAM machine](https://commons.wikimedia.org/wiki/File:SLAM_machine_in_BRS2_Amazon_fulfilment_centre_in_Swindon_01.webm) · Marc Auledas Noguera (Auledas) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · resized frame with parcel annotations.
