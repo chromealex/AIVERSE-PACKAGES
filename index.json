@@ -164,32 +164,45 @@
       "id": "vision-sdk",
       "title": "Vision SDK",
       "repository": "https://github.com/chromealex/AIVERSE-Vision-SDK",
-      "status": "development",
+      "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-Vision-SDK/fa5b4363b8c07417b7fc00e369062c7d9cbb742b/docs/brand/icon-on-light.svg",
+      "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-Vision-SDK/fa5b4363b8c07417b7fc00e369062c7d9cbb742b/docs/brand/icon-on-dark.svg",
+      "status": "released",
       "preview": "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/plugins/vision-sdk/preview.png",
       "summary": {
-        "en": "Review parcel counts, annotate datasets and match object IDs across synchronized camera views in Multi-Camera Desk.",
-        "ru": "Подсчёт посылок, разметка датасетов и общие номера объектов на синхронизированных записях с разных камер в Multi-Camera Desk.",
-        "de": "Pakete zählen, Datensätze annotieren und Objekt-IDs in Multi-Camera Desk über synchronisierte Kameraansichten hinweg abgleichen.",
-        "es": "Cuenta paquetes, anota conjuntos de datos y unifica los identificadores de objetos entre cámaras sincronizadas con Multi-Camera Desk.",
-        "fr": "Comptez les colis, annotez des jeux de données et associez les identifiants des objets entre les vues synchronisées dans Multi-Camera Desk.",
-        "pt-BR": "Conte encomendas, anote conjuntos de dados e associe identificadores de objetos entre câmeras sincronizadas no Multi-Camera Desk.",
-        "ja": "荷物の計数、データセットのアノテーション、Multi-Camera Desk での同期した複数のカメラ映像にまたがる物体 ID の照合ができます。",
-        "ko": "소포 수를 확인하고 데이터셋에 주석을 달며 Multi-Camera Desk에서 동기화된 카메라 영상 간에 객체 ID를 연결합니다.",
-        "zh-CN": "统计包裹数量、标注数据集，并在 Multi-Camera Desk 中为多路同步视频里的同一物体匹配统一编号。"
+        "en": "Review parcel flow and warehouse congestion. Open a conveyor video to see parcel outlines and numbers, count line crossings and check the result manually. Align two synchronized recordings of the same area using four shared floor points.",
+        "ru": "Vision SDK помогает проверить поток посылок и загруженность склада. Откройте видео конвейера, чтобы увидеть контуры и номера посылок, подсчитать пересечения линии и сверить результат вручную. Сопоставьте две синхронные записи одной зоны по четырём точкам на полу.",
+        "de": "Prüfe Paketfluss und Auslastung im Lager. Zeige Konturen und Nummern im Förderbandvideo an, zähle Linienübertritte und prüfe das Ergebnis. Richte zwei synchrone Aufnahmen anhand von vier gemeinsamen Bodenpunkten aus.",
+        "es": "Revisa el flujo de paquetes y la ocupación del almacén. Visualiza contornos y números en el vídeo de la cinta, cuenta cruces de línea y comprueba el resultado. Alinea dos grabaciones sincronizadas con cuatro puntos comunes del suelo.",
+        "fr": "Vérifiez le flux des colis et l’occupation de l’entrepôt. Affichez les contours et numéros sur la vidéo du convoyeur, comptez les franchissements et vérifiez le résultat. Alignez deux vidéos synchronisées avec quatre repères au sol.",
+        "pt-BR": "Confira o fluxo de encomendas e a ocupação do armazém. Veja contornos e números no vídeo da esteira, conte cruzamentos da linha e confira o resultado. Alinhe duas gravações sincronizadas com quatro pontos em comum no piso.",
+        "ja": "荷物の流れと倉庫の混雑を確認できます。コンベヤーの映像に荷物の輪郭と番号を表示し、ライン通過数を手動で照合できます。床の共通点4か所を使って、同期した2つの映像を重ね合わせます。",
+        "ko": "소포 흐름과 창고 혼잡도를 확인하세요. 컨베이어 영상에서 윤곽과 번호를 보고 선을 통과한 소포 수를 직접 검토할 수 있습니다. 바닥의 공통 지점 네 곳으로 동기화된 영상 두 개를 정렬합니다.",
+        "zh-CN": "检查包裹流量和仓库拥堵情况。在传送带视频上查看包裹轮廓和编号，统计越线次数并人工复核。使用地面上的四个公共点对齐同一区域的两段同步视频。"
       },
       "note": {
-        "en": "Open Multi-Camera-Desk.html from the repository. Parcel detection is built in. Other categories use imported JSON detections.",
-        "ru": "Откройте Multi-Camera-Desk.html из репозитория. Для посылок есть встроенный детектор, для других категорий загрузите детекции в JSON.",
-        "de": "Multi-Camera-Desk.html aus dem Repository öffnen. Die Paketerkennung ist integriert. Für andere Kategorien Erkennungen als JSON importieren.",
-        "es": "Abre Multi-Camera-Desk.html desde el repositorio. La detección de paquetes está integrada. Para otras categorías, importa detecciones en JSON.",
-        "fr": "Ouvrez Multi-Camera-Desk.html depuis le dépôt. La détection des colis est intégrée. Importez les détections des autres catégories au format JSON.",
-        "pt-BR": "Abra Multi-Camera-Desk.html no repositório. A detecção de encomendas é integrada. Para outras categorias, importe detecções em JSON.",
-        "ja": "リポジトリの Multi-Camera-Desk.html を開きます。荷物検出は内蔵されています。ほかのカテゴリは検出結果を JSON で読み込みます。",
-        "ko": "저장소의 Multi-Camera-Desk.html을 여세요. 소포 감지기는 내장되어 있습니다. 다른 범주는 JSON 감지 결과를 가져오세요.",
-        "zh-CN": "请打开仓库中的 Multi-Camera-Desk.html。内置包裹检测器，其他类别需导入 JSON 检测结果。"
+        "en": "Annotate photos with custom classes, save datasets as JSON, trace a warehouse layout and forecast aisle occupancy two minutes ahead from CSV counts. Other object types need imported JSON detections. Occlusions can cause misses. Extract the ZIP into the StudioPlugins user directory. Open Plugin Manager, click Reload installed, then Open Vision SDK. Requires the generic aiverse-panel-1 loader.",
+        "ru": "В Studio можно размечать фотографии по своим категориям, сохранить набор в JSON, начертить план склада по кадру и получить прогноз на две минуты по данным CSV. Для других типов объектов нужны готовые детекции JSON. При перекрытиях возможны пропуски. Распакуйте ZIP в папку пользователя StudioPlugins. В Plugin Manager нажмите Reload installed, затем Open Vision SDK. Нужен общий загрузчик aiverse-panel-1.",
+        "de": "Markiere Fotos mit eigenen Kategorien, speichere Datensätze als JSON, zeichne einen Lagerplan und prognostiziere die Gangbelegung für zwei Minuten mit CSV-Daten. Andere Objekttypen benötigen JSON-Erkennungen. Verdeckungen können zu Ausfällen führen. Entpacke das ZIP in den Benutzerordner StudioPlugins. Wähle im Plugin Manager „Reload installed“ und „Open Vision SDK“. Erfordert aiverse-panel-1.",
+        "es": "Anota fotos con categorías propias, guarda conjuntos JSON, traza un plano y estima la ocupación de los pasillos a dos minutos con datos CSV. Los demás objetos necesitan detecciones JSON. Las oclusiones pueden causar omisiones. Extrae el ZIP en la carpeta de usuario StudioPlugins. En Plugin Manager pulsa Reload installed y Open Vision SDK. Requiere aiverse-panel-1. El entrenamiento es independiente. La demostración 3D no se genera a partir del vídeo.",
+        "fr": "Annotez des photos par catégorie, enregistrez le jeu en JSON, tracez un plan et prévoyez l’occupation des allées à deux minutes à partir d’un CSV. Les autres objets nécessitent des détections JSON. Les occultations peuvent fausser le compte. Décompressez le ZIP dans le dossier utilisateur StudioPlugins. Dans Plugin Manager, cliquez sur Reload installed puis Open Vision SDK. Nécessite aiverse-panel-1. L’entraînement est séparé. La démo 3D est indépendante de la vidéo.",
+        "pt-BR": "Anote fotos com categorias próprias, salve conjuntos em JSON, desenhe uma planta e preveja a ocupação dos corredores em dois minutos com dados CSV. Outros objetos exigem detecções JSON. Oclusões podem causar perdas. Extraia o ZIP na pasta de usuário StudioPlugins. No Plugin Manager, clique em Reload installed e Open Vision SDK. Requer aiverse-panel-1. O treinamento é separado. A demonstração 3D é independente do vídeo.",
+        "ja": "独自カテゴリで写真に注釈を付け、JSONで保存できます。映像から倉庫の平面図を描き、CSVの集計値で2分後の通路の混雑を予測できます。他の物体にはJSONの検出結果が必要です。重なりで見落とすことがあります。 ZIP をユーザーの StudioPlugins に展開し、Plugin Manager で Reload installed、Open Vision SDK の順に選択します。aiverse-panel-1 が必要です。学習は別途実行します。3D デモは動画と独立しています。",
+        "ko": "사용자 범주로 사진에 주석을 달아 JSON으로 저장하고 창고 평면도를 그리세요. CSV 집계로 2분 후 통로 점유율을 예측합니다. 다른 물체에는 JSON 감지 결과가 필요합니다. 물체가 겹치면 누락될 수 있습니다. 사용자의 StudioPlugins 폴더에 ZIP을 풀고 Plugin Manager에서 Reload installed와 Open Vision SDK를 차례로 선택하세요. aiverse-panel-1이 필요합니다. 학습은 별도이며 3D 데모는 영상과 독립적입니다.",
+        "zh-CN": "可用自定义类别标注照片，将数据集保存为 JSON，根据画面绘制仓库平面图，并根据 CSV 统计数据预测两分钟后的通道占用情况。其他物体需要导入 JSON 检测结果。遮挡可能导致漏检。 将 ZIP 解压到用户的 StudioPlugins 目录，在 Plugin Manager 中依次选择 Reload installed 和 Open Vision SDK。需要 aiverse-panel-1。模型训练单独进行，3D 演示与视频无关。"
       },
       "requires": [],
-      "builds": []
+      "builds": [
+        {
+          "target": "aiverse-panel-1",
+          "platform": "Studio · aiverse-panel-1 · Preview",
+          "version": "0.7.0",
+          "archive": "Vision-SDK-0.7.0.zip",
+          "sha256": "2909d4ebd49f9206a943aa3ca0fc91e28df2f05f2cb86a5351bd134e6f1c9244",
+          "size": 536014,
+          "release": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/tag/v0.7.0",
+          "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.0/Vision-SDK-0.7.0.zip"
+        }
+      ]
     }
   ],
   "packages": [
