@@ -10,4 +10,4 @@ Each plugin has its own source repository and GitHub Releases. Store only its li
 
 ## Vision SDK
 
-[Download Multi-Camera Desk](https://raw.githubusercontent.com/chromealex/AIVERSE-Vision-SDK/3a9121924ce9f4db92981e942393cdb5d68aaaa0/Multi-Camera-Desk.html) and open the saved HTML file in Chrome. Try the synthetic two-view demo or load two synchronized recordings with a shared floor area. The panel includes a parcel detector and accepts JSON observations for other categories. The native Studio plugin is in development.
+[Download Vision SDK 0.7.0](https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.0/Vision-SDK-0.7.0.zip). Extract the ZIP into the StudioPlugins user directory. Open Plugin Manager, click Reload installed, then Open Vision SDK. Requires the generic aiverse-panel-1 loader. Training is separate. The 3D demo is independent of the video.
