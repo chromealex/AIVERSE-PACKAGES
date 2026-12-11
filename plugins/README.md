@@ -14,7 +14,7 @@ Vision SDK is a computer vision toolkit for video analysis, multi-camera matchin
 
 Import timestamped detections for any category as JSON. Draw outlines on photos, create classes and export annotations. The built-in detector covers parcels. The traffic example uses an external model.
 
-[Download 0.7.1](https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.1/Vision-SDK-0.7.1.zip) · Studio aiverse-panel-1
+[Download 0.7.37](https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.37/Vision-SDK-0.7.37.zip) · Studio aiverse-panel-1
 
 [Motorway A40](https://commons.wikimedia.org/wiki/File:Motorway_A40_-_on_bridge_above_the_traffic.webm) · Kathinka Engels, Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · resized frames with vehicle detections and English labels.
 
