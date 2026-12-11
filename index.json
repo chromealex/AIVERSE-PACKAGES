@@ -197,8 +197,8 @@
           "platform": "Studio · aiverse-panel-1 · Preview",
           "version": "0.7.39",
           "archive": "Vision-SDK-0.7.39.zip",
-          "sha256": "d2911acf160095f544526ba78cc14e89c3ea779f7586e1e814a6280cd1c6bb80",
-          "size": 691546,
+          "sha256": "8b21e1ab7cf7ffed4695d1f1a04a75c0902355b1bee2406efae0e2095deca59e",
+          "size": 691575,
           "release": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/tag/v0.7.39",
           "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.39/Vision-SDK-0.7.39.zip"
         }
