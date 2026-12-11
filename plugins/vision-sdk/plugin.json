@@ -34,10 +34,10 @@
     {
       "target": "aiverse-panel-1",
       "platform": "Studio · aiverse-panel-1 · Preview",
-      "version": "0.7.39",
-      "archive": "Vision-SDK-0.7.39.zip",
-      "sha256": "547e74de03a49a7fc877993644247c3f5582a4d193ad0a3896bc681e8da6fad0",
-      "size": 744809
+      "version": "0.7.40",
+      "archive": "Vision-SDK-0.7.40.zip",
+      "sha256": "598fbea8499786f27d4ee6169b2ac17af874b2aca6135551f488d79b38d146d2",
+      "size": 744460
     }
   ]
 }
