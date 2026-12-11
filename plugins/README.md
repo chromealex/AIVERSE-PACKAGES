@@ -1,6 +1,6 @@
 # Studio plugins
 
-[Medical SDK](https://github.com/chromealex/AIVERSE-SDK-Medical) · [Hospital SDK](https://github.com/chromealex/AIVERSE-SDK-Hospital) · [Vision SDK](https://github.com/chromealex/AIVERSE-Vision-SDK) · [Website](https://chromealex.github.io/AIVERSE/plugins.html)
+[Medical SDK](https://github.com/chromealex/AIVERSE-SDK-Medical) · [Hospital SDK](https://github.com/chromealex/AIVERSE-SDK-Hospital) · [Vision SDK](https://github.com/chromealex/AIVERSE-Vision-SDK) · [Simulation SDK](https://github.com/chromealex/AIVERSE-Simulation-SDK) · [Website](https://chromealex.github.io/AIVERSE/plugins.html)
 
 Each plugin has its own source repository and GitHub Releases. Store only its listing and optional preview here. Native Studio extensions are separate from packages mounted into project content.
 
