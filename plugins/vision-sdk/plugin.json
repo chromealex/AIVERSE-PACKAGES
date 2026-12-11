@@ -3,8 +3,8 @@
   "id": "vision-sdk",
   "title": "Vision SDK",
   "repository": "https://github.com/chromealex/AIVERSE-Vision-SDK",
-  "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-Vision-SDK/fa5b4363b8c07417b7fc00e369062c7d9cbb742b/docs/brand/icon-on-light.svg",
-  "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-Vision-SDK/fa5b4363b8c07417b7fc00e369062c7d9cbb742b/docs/brand/icon-on-dark.svg",
+  "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-Vision-SDK/759cc18d0e1e7b91ddc9471d6f91079b4159f7d9/docs/brand/icon-on-light.svg",
+  "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-Vision-SDK/759cc18d0e1e7b91ddc9471d6f91079b4159f7d9/docs/brand/icon-on-dark.svg",
   "status": "released",
   "preview": "preview.jpg",
   "summary": {
