@@ -166,7 +166,7 @@
       "repository": "https://github.com/chromealex/AIVERSE-Simulation-SDK",
       "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-Simulation-SDK/cb46bfe7977cf7869fad8e05fc9d7467ac212aba/docs/brand/icon-on-light.svg",
       "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-Simulation-SDK/cb46bfe7977cf7869fad8e05fc9d7467ac212aba/docs/brand/icon-on-dark.svg",
-      "status": "development",
+      "status": "released",
       "summary": {
         "en": "Queue and process scenarios on the AIVERSE engine solver: compare staffing plans, shifts and priorities from C++ or the command line.",
         "ru": "Сценарии очередей и процессов на солвере движка AIVERSE: сравнение планов персонала, смен и приоритетов из C++ или командной строки.",
@@ -179,19 +179,30 @@
         "zh-CN": "基于 AIVERSE 引擎求解器的排队与流程场景：用 C++ 或命令行比较人员配置、班次和优先级。"
       },
       "note": {
-        "en": "Library and CLI 0.2.0 on GitHub Releases, MIT. Header-only C++20, shared core of the AIVERSE SDK family (Hospital SDK uses it). No Studio package yet: the Studio plugin is planned.",
-        "ru": "Библиотека и CLI 0.2.0 в GitHub Releases, MIT. Header-only C++20, общее ядро семейства SDK AIVERSE (на нём работает Hospital SDK). Пакета для Studio пока нет: плагин запланирован.",
-        "de": "Bibliothek und CLI 0.2.0 in den GitHub Releases, MIT. Header-only C++20, gemeinsamer Kern der AIVERSE-SDK-Familie (genutzt von Hospital SDK). Noch kein Studio-Paket: das Studio-Plugin ist geplant.",
-        "es": "Biblioteca y CLI 0.2.0 en GitHub Releases, MIT. C++20 solo de cabeceras, núcleo común de la familia de SDK de AIVERSE (lo usa Hospital SDK). Aún sin paquete para Studio: el plugin está previsto.",
-        "fr": "Bibliothèque et CLI 0.2.0 dans les GitHub Releases, MIT. C++20 en en-têtes seuls, socle commun de la famille de SDK AIVERSE (utilisé par Hospital SDK). Pas encore de paquet Studio : le plugin est prévu.",
-        "pt-BR": "Biblioteca e CLI 0.2.0 nos GitHub Releases, MIT. C++20 somente cabeçalhos, núcleo comum da família de SDKs AIVERSE (usado pelo Hospital SDK). Ainda sem pacote para o Studio: o plugin está planejado.",
-        "ja": "ライブラリと CLI 0.2.0 を GitHub Releases で公開、MIT。ヘッダーオンリーの C++20 で、AIVERSE SDK ファミリーの共通コアです（Hospital SDK が利用）。Studio パッケージは未提供で、プラグインを予定しています。",
-        "ko": "라이브러리와 CLI 0.2.0은 GitHub Releases에 있으며 MIT입니다. 헤더 전용 C++20, AIVERSE SDK 제품군의 공통 코어입니다(Hospital SDK에서 사용). 아직 Studio 패키지는 없으며 플러그인을 계획 중입니다.",
-        "zh-CN": "库与 CLI 0.2.0 已在 GitHub Releases 发布，MIT 许可。仅头文件的 C++20，是 AIVERSE SDK 系列的共享核心（Hospital SDK 使用它）。暂无 Studio 包，插件正在规划中。"
+        "en": "Header-only C++20 library and aiverse-sim CLI, MIT. Build with CMake 3.20+; shared core of the AIVERSE SDK family (Hospital SDK uses it). Not a Studio package yet: the Studio plugin is planned.",
+        "ru": "Header-only библиотека C++20 и CLI aiverse-sim, MIT. Сборка через CMake 3.20+; общее ядро семейства SDK AIVERSE (на нём работает Hospital SDK). Это ещё не пакет для Studio: плагин запланирован.",
+        "de": "Header-only-Bibliothek in C++20 und CLI aiverse-sim, MIT. Build mit CMake 3.20+; gemeinsamer Kern der AIVERSE-SDK-Familie (genutzt von Hospital SDK). Noch kein Studio-Paket: das Studio-Plugin ist geplant.",
+        "es": "Biblioteca C++20 solo de cabeceras y CLI aiverse-sim, MIT. Se compila con CMake 3.20+; núcleo común de la familia de SDK de AIVERSE (lo usa Hospital SDK). Aún no es un paquete para Studio: el plugin está previsto.",
+        "fr": "Bibliothèque C++20 en en-têtes seuls et CLI aiverse-sim, MIT. Compilation avec CMake 3.20+ ; socle commun de la famille de SDK AIVERSE (utilisé par Hospital SDK). Pas encore un paquet Studio : le plugin est prévu.",
+        "pt-BR": "Biblioteca C++20 somente cabeçalhos e CLI aiverse-sim, MIT. Compile com CMake 3.20+; núcleo comum da família de SDKs AIVERSE (usado pelo Hospital SDK). Ainda não é um pacote do Studio: o plugin está planejado.",
+        "ja": "ヘッダーオンリーの C++20 ライブラリと CLI aiverse-sim、MIT。CMake 3.20+ でビルドします。AIVERSE SDK ファミリーの共通コアです（Hospital SDK が利用）。Studio パッケージではありません。プラグインを予定しています。",
+        "ko": "헤더 전용 C++20 라이브러리와 aiverse-sim CLI, MIT. CMake 3.20+로 빌드하며 AIVERSE SDK 제품군의 공통 코어입니다(Hospital SDK에서 사용). 아직 Studio 패키지가 아니며 플러그인을 계획 중입니다.",
+        "zh-CN": "仅头文件的 C++20 库和 aiverse-sim 命令行工具，MIT 许可。使用 CMake 3.20+ 构建；AIVERSE SDK 系列的共享核心（Hospital SDK 使用它）。尚不是 Studio 包，插件正在规划中。"
       },
       "preview": "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/plugins/simulation-sdk/preview.jpg",
       "requires": [],
-      "builds": []
+      "builds": [
+        {
+          "platform": "Source · C++20, any OS",
+          "target": "source",
+          "version": "0.2.0",
+          "archive": "AIVERSE-Simulation-SDK-0.2.0.zip",
+          "size": 34284,
+          "sha256": "f6cdf6aaf010a76c43ba617608d3dfff902d461c406491c1360edaa9d0f1d8d4",
+          "release": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/tag/v0.2.0",
+          "url": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/download/v0.2.0/AIVERSE-Simulation-SDK-0.2.0.zip"
+        }
+      ]
     },
     {
       "schema": 1,
