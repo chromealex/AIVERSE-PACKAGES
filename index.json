@@ -169,15 +169,15 @@
       "status": "released",
       "preview": "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/plugins/vision-sdk/preview.jpg",
       "summary": {
-        "en": "Vision SDK is a computer vision toolkit for video analysis, multi-camera matching and dataset annotation. Compare recordings, inspect frame rate and dropped frames, and match objects across two views.",
-        "ru": "Vision SDK — инструменты компьютерного зрения для анализа видео, сопоставления объектов с разных камер и подготовки данных. Сравнивайте записи, проверяйте FPS и пропущенные кадры, находите один объект в двух ракурсах.",
-        "de": "Vision SDK unterstützt Videoanalyse, Kameraabgleich und Datenannotation. Vergleiche Aufnahmen, prüfe Bildrate und ausgelassene Frames und ordne Objekte aus zwei Ansichten einander zu.",
-        "es": "Vision SDK permite analizar vídeos, relacionar dos cámaras y anotar datos. Compara grabaciones, comprueba los FPS y los fotogramas perdidos e identifica el mismo objeto en dos vistas.",
-        "fr": "Vision SDK permet d’analyser des vidéos, de relier deux vues et d’annoter des données. Comparez les enregistrements, la cadence et les images perdues. Repérez le même objet dans les deux vues.",
-        "pt-BR": "Vision SDK permite analisar vídeos, combinar duas câmeras e anotar dados. Compare gravações, confira FPS e quadros perdidos e associe o mesmo objeto em duas vistas.",
-        "ja": "Vision SDK は動画解析、複数カメラ間の照合、データのアノテーションに使えるツールです。録画を比較し、FPS や欠落フレームを確認して、2つの視点の物体を対応付けます。",
-        "ko": "Vision SDK는 영상 분석, 카메라 간 매칭 및 데이터 주석 도구입니다. 영상을 비교하고 FPS와 누락된 프레임을 확인하며 두 시점에서 동일한 물체를 연결하세요.",
-        "zh-CN": "Vision SDK 用于视频分析、多摄像头匹配和数据标注。对比录像、检查帧率和丢帧情况，并匹配两个视角中的相同物体。"
+        "en": "Start with one camera and add more views as needed. Compare recordings, check frame rates and dropped frames, match objects across views and annotate datasets.",
+        "ru": "Начните с одной камеры и добавляйте другие по мере необходимости. Сравнивайте записи, проверяйте FPS и пропущенные кадры, сопоставляйте объекты с разных ракурсов и размечайте данные.",
+        "de": "Beginne mit einer Kamera und füge bei Bedarf weitere hinzu. Vergleiche Aufnahmen, prüfe Bildrate und ausgelassene Frames, gleiche Objekte aus mehreren Ansichten ab und annotiere Datensätze.",
+        "es": "Empieza con una cámara y añade más cuando las necesites. Compara grabaciones, comprueba los FPS y los fotogramas perdidos, relaciona objetos entre vistas y anota conjuntos de datos.",
+        "fr": "Commencez avec une caméra et ajoutez-en selon vos besoins. Comparez les enregistrements, vérifiez la cadence et les images perdues, associez les objets entre les vues et annotez vos jeux de données.",
+        "pt-BR": "Comece com uma câmera e adicione outras conforme necessário. Compare gravações, confira os FPS e os quadros perdidos, associe objetos entre as vistas e anote conjuntos de dados.",
+        "ja": "カメラ1台から始めて、必要に応じてカメラを追加できます。録画を比較し、フレームレートや欠落フレームを確認し、異なる視点の物体を対応付けてデータに注釈を付けられます。",
+        "ko": "카메라 한 대로 시작하고 필요에 따라 카메라를 추가하세요. 녹화 영상과 프레임률, 누락된 프레임을 확인하고 여러 시점의 물체를 매칭하거나 데이터에 주석을 달 수 있습니다.",
+        "zh-CN": "从一台摄像头开始，按需添加更多摄像头。对比录像、检查帧率和丢帧情况，匹配不同视角中的物体并标注数据集。"
       },
       "note": {
         "en": "Included · parcel detection, instance masks and dense counts. External models · YOLO11s, RTMO, DINOv2 Small. Import timestamped detections for any category as JSON. Draw outlines on photos, create classes and export annotations. The built-in detector covers parcels. The traffic example uses an external model. · Studio aiverse-panel-1 · Motorway A40 · Kathinka Engels, Sounds of Changes · CC BY 3.0 · annotated frame",
@@ -195,12 +195,12 @@
         {
           "target": "aiverse-panel-1",
           "platform": "Studio · aiverse-panel-1 · Preview",
-          "version": "0.7.38",
-          "archive": "Vision-SDK-0.7.38.zip",
-          "sha256": "9047f8e827f18e7d84e9076bfa175331de91cd05241e7517af0b1c0b99eed2fa",
-          "size": 691433,
-          "release": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/tag/v0.7.38",
-          "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.38/Vision-SDK-0.7.38.zip"
+          "version": "0.7.39",
+          "archive": "Vision-SDK-0.7.39.zip",
+          "sha256": "d2911acf160095f544526ba78cc14e89c3ea779f7586e1e814a6280cd1c6bb80",
+          "size": 691546,
+          "release": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/tag/v0.7.39",
+          "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.39/Vision-SDK-0.7.39.zip"
         }
       ]
     }

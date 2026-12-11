@@ -10,11 +10,11 @@ Each plugin has its own source repository and GitHub Releases. Store only its li
 
 ## Vision SDK
 
-Vision SDK is a computer vision toolkit for video analysis, multi-camera matching and dataset annotation. Compare recordings, inspect frame rate and dropped frames, and match objects across two views.
+Start with one camera and add more views as needed. Compare recordings, check frame rates and dropped frames, match objects across views and annotate datasets.
 
 Import timestamped detections for any category as JSON. Draw outlines on photos, create classes and export annotations. The built-in detector covers parcels. The traffic example uses an external model.
 
-[Download 0.7.38](https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.38/Vision-SDK-0.7.38.zip) · Studio aiverse-panel-1
+[Download 0.7.39](https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.39/Vision-SDK-0.7.39.zip) · Studio aiverse-panel-1
 
 [Motorway A40](https://commons.wikimedia.org/wiki/File:Motorway_A40_-_on_bridge_above_the_traffic.webm) · Kathinka Engels, Sounds of Changes · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · resized frames with vehicle detections and English labels.
 
