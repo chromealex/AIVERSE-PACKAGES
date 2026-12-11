@@ -195,12 +195,12 @@
         {
           "target": "aiverse-panel-1",
           "platform": "Studio · aiverse-panel-1 · Preview",
-          "version": "0.7.37",
-          "archive": "Vision-SDK-0.7.37.zip",
-          "sha256": "836fd8c5b97d569a1243e016427efdd540ec3c11af0d6eb899852bd99e69f633",
-          "size": 690298,
-          "release": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/tag/v0.7.37",
-          "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.37/Vision-SDK-0.7.37.zip"
+          "version": "0.7.38",
+          "archive": "Vision-SDK-0.7.38.zip",
+          "sha256": "9047f8e827f18e7d84e9076bfa175331de91cd05241e7517af0b1c0b99eed2fa",
+          "size": 691433,
+          "release": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/tag/v0.7.38",
+          "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.38/Vision-SDK-0.7.38.zip"
         }
       ]
     }
