@@ -143,6 +143,26 @@ def main():
         assert [e for e in catalog.check_all() if 'top-level' not in e] == []
         indexed = catalog.write_index({})
         assert {k: indexed['plugins'][0][k] for k in logos} == logos
+        # Author signatures live next to the listing and are copied into matching builds of the index.
+        catalog.write_json(plugin, listing)
+        sig = 'A' * 86 + '=='
+        signatures = plugin.parent / 'signatures.json'
+        build = listing['builds'][0]
+        catalog.write_json(signatures, {'schema': 1, 'builds': [
+            {k: build[k] for k in catalog.SIGNED_FIELDS} | {'signature': sig},
+            dict({k: build[k] for k in catalog.SIGNED_FIELDS}, version='0.9.0', signature=sig)]})
+        assert [e for e in catalog.check_all() if 'top-level' not in e] == []
+        assert catalog.write_index({})['plugins'][0]['builds'][0]['signature'] == sig
+        # A new archive (other digest) keeps no signature; the index is regenerated without it.
+        catalog.write_json(plugin, dict(listing, builds=[dict(build, sha256='1' * 64)]))
+        assert 'signature' not in catalog.write_index({})['plugins'][0]['builds'][0]
+        catalog.write_json(plugin, listing)
+        for bad in ({'schema': 1, 'builds': [{'signature': 'short'}]}, {'schema': 2, 'builds': []}, []):
+            catalog.write_json(signatures, bad)
+            assert any('signatures.json' in e for e in catalog.check_all()), bad
+        signatures.unlink()
+        catalog.write_json(plugin, dict(listing, builds=[dict(build, signature=sig)]))
+        assert any('signature' in e for e in catalog.check_all())
         plugin.unlink()
     print('catalog self-test: ok')
 
