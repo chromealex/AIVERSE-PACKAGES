@@ -164,9 +164,9 @@
       "id": "human-creator",
       "title": "Human Creator",
       "repository": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator",
-      "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-HumanCreator/a601ae6de35d2a515733397d5e729073771409a3/docs/brand/icon-on-light.svg",
-      "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-HumanCreator/a601ae6de35d2a515733397d5e729073771409a3/docs/brand/icon-on-dark.svg",
-      "status": "development",
+      "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-HumanCreator/v0.1.0/docs/brand/icon-on-light.svg",
+      "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-HumanCreator/v0.1.0/docs/brand/icon-on-dark.svg",
+      "status": "released",
       "summary": {
         "en": "The VIVID digital human editor as an installable Studio plugin: build and dress characters, edit faces, looks and materials.",
         "ru": "Редактор цифровых людей VIVID как устанавливаемый плагин Studio: создание и одевание персонажей, лица, образы и материалы.",
@@ -190,7 +190,18 @@
         "zh-CN": "适用于 AIVERSE Studio 4.1.0 及以上（低于 5.0）的受信任插件，MIT 许可。替换内置的 Human Creator 和 Human Appearance 窗口，禁用后恢复。VIVID 运行时和 MCP 仍在引擎中。"
       },
       "requires": [],
-      "builds": []
+      "builds": [
+        {
+          "platform": "AIVERSE Studio 4.1+ · any OS",
+          "target": "aiverse-studio-plugin-1",
+          "version": "0.1.0",
+          "archive": "HumanCreator-0.1.0.zip",
+          "size": 64166,
+          "sha256": "dbbef770053d7bbc92869915997205768528ab018b30eb17eb68b6ef9c529ee8",
+          "release": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator/releases/tag/v0.1.0",
+          "url": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator/releases/download/v0.1.0/HumanCreator-0.1.0.zip"
+        }
+      ]
     },
     {
       "schema": 1,
