@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "human-creator",
+  "title": "Human Creator",
+  "repository": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator",
+  "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-HumanCreator/v0.1.0/docs/brand/icon-on-light.svg",
+  "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-HumanCreator/v0.1.0/docs/brand/icon-on-dark.svg",
+  "status": "released",
+  "summary": {
+    "en": "The VIVID digital human editor as an installable Studio plugin: build and dress characters, edit faces, looks and materials.",
+    "ru": "Редактор цифровых людей VIVID как устанавливаемый плагин Studio: создание и одевание персонажей, лица, образы и материалы.",
+    "de": "Der VIVID-Editor für digitale Menschen als installierbares Studio-Plugin: Figuren erstellen und einkleiden, Gesichter, Looks und Materialien bearbeiten.",
+    "es": "El editor de humanos digitales VIVID como plugin instalable de Studio: crea y viste personajes, edita caras, looks y materiales.",
+    "fr": "L’éditeur d’humains numériques VIVID en plugin Studio installable : créez et habillez des personnages, modifiez visages, looks et matériaux.",
+    "pt-BR": "O editor de humanos digitais VIVID como plugin instalável do Studio: crie e vista personagens, edite rostos, visuais e materiais.",
+    "ja": "VIVID デジタルヒューマンエディターをインストール可能な Studio プラグインとして提供。キャラクターの作成と衣装、顔・ルック・マテリアルの編集。",
+    "ko": "VIVID 디지털 휴먼 편집기를 설치형 Studio 플러그인으로 제공합니다. 캐릭터 생성과 의상, 얼굴·룩·머티리얼 편집.",
+    "zh-CN": "以可安装 Studio 插件形式提供的 VIVID 数字人编辑器：创建并装扮角色，编辑面部、造型和材质。"
+  },
+  "note": {
+    "en": "Trusted Studio plugin for AIVERSE Studio 4.1.0 and newer (below 5.0), MIT. Replaces the built-in Human Creator and Human Appearance windows; disabling it restores them. The VIVID runtime and MCP stay in the engine.",
+    "ru": "Доверенный плагин для AIVERSE Studio 4.1.0 и новее (до 5.0), MIT. Заменяет встроенные окна Human Creator и Human Appearance; при отключении они возвращаются. Рантайм VIVID и MCP остаются в движке.",
+    "de": "Vertrauenswürdiges Plugin für AIVERSE Studio 4.1.0 und neuer (unter 5.0), MIT. Ersetzt die eingebauten Fenster Human Creator und Human Appearance; deaktiviert kehren sie zurück. VIVID-Laufzeit und MCP bleiben in der Engine.",
+    "es": "Plugin de confianza para AIVERSE Studio 4.1.0 o posterior (menor que 5.0), MIT. Sustituye las ventanas integradas Human Creator y Human Appearance; al desactivarlo vuelven. El runtime de VIVID y MCP siguen en el motor.",
+    "fr": "Plugin de confiance pour AIVERSE Studio 4.1.0 et plus (avant 5.0), MIT. Remplace les fenêtres intégrées Human Creator et Human Appearance ; désactivé, elles reviennent. Le runtime VIVID et MCP restent dans le moteur.",
+    "pt-BR": "Plugin confiável para AIVERSE Studio 4.1.0 ou mais recente (abaixo de 5.0), MIT. Substitui as janelas integradas Human Creator e Human Appearance; ao desativá-lo, elas voltam. O runtime do VIVID e o MCP continuam no motor.",
+    "ja": "AIVERSE Studio 4.1.0 以降（5.0 未満）向けの信頼済みプラグイン、MIT。組み込みの Human Creator と Human Appearance ウィンドウを置き換え、無効にすると元に戻ります。VIVID ランタイムと MCP はエンジンに残ります。",
+    "ko": "AIVERSE Studio 4.1.0 이상(5.0 미만)용 신뢰 플러그인, MIT. 내장 Human Creator 및 Human Appearance 창을 대체하며 비활성화하면 되돌아옵니다. VIVID 런타임과 MCP는 엔진에 남습니다.",
+    "zh-CN": "适用于 AIVERSE Studio 4.1.0 及以上（低于 5.0）的受信任插件，MIT 许可。替换内置的 Human Creator 和 Human Appearance 窗口，禁用后恢复。VIVID 运行时和 MCP 仍在引擎中。"
+  },
+  "requires": [],
+  "builds": [
+    {
+      "platform": "AIVERSE Studio 4.1+ · any OS",
+      "target": "aiverse-studio-plugin-1",
+      "version": "0.1.0",
+      "archive": "HumanCreator-0.1.0.zip",
+      "size": 64166,
+      "sha256": "dbbef770053d7bbc92869915997205768528ab018b30eb17eb68b6ef9c529ee8"
+    }
+  ]
+}
