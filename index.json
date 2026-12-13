@@ -35,6 +35,16 @@
       "title-ru": "Модели"
     },
     {
+      "id": "characters",
+      "title": "Characters (VIVID)",
+      "title-ru": "Персонажи (VIVID)"
+    },
+    {
+      "id": "scenes",
+      "title": "Scenes",
+      "title-ru": "Сцены"
+    },
+    {
       "id": "audio",
       "title": "Sound and music",
       "title-ru": "Звук и музыка"
