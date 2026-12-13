@@ -40,7 +40,7 @@ index.json               categories and {id, category, path} of every published 
   files/                 the payload, in the pull request only (up to 2 GB, files up to 100 MB)
 ```
 
-Categories: `templates`, `materials`, `textures`, `models`, `audio`, `vfx`, `ui`, `scripts`,
+Categories: `templates`, `materials`, `textures`, `models`, `characters`, `scenes`, `audio`, `vfx`, `ui`, `scripts`,
 `plugins`, `tools`. Texts in manifests are English (`title`, `summary`, `description`); translations
 are `title-ru`, `summary-de` and so on.
 

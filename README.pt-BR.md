@@ -31,7 +31,7 @@ index.json               categorias e {id, category, path} de cada pacote public
   files/                 o conteúdo, só no pull request (até 2 GB, arquivos de até 100 MB)
 ```
 
-Categorias: `templates`, `materials`, `textures`, `models`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools`. Os textos dos manifestos são em inglês (`title`, `summary`, `description`); as traduções são `title-ru`, `summary-de` e assim por diante.
+Categorias: `templates`, `materials`, `textures`, `models`, `characters`, `scenes`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools`. Os textos dos manifestos são em inglês (`title`, `summary`, `description`); as traduções são `title-ru`, `summary-de` e assim por diante.
 
 O conteúdo vem no pull request (`files/`, até 2 GB; um arquivo de mais de 100 MB vai por `python3 tools/catalog.py upload <id> --repo você/AIVERSE-PACKAGES`). O dono o aceita com o rótulo `accept` em vez de Merge: os arquivos viram o arquivo do release e o pacote entra em `main` sem eles, então nunca entram no histórico do repositório.
 
