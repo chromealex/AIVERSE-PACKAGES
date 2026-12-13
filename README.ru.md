@@ -40,7 +40,7 @@ index.json               разделы и {id, category, path} каждого �
   files/                 содержимое, только в pull request (до 2 ГБ, файлы до 100 МБ)
 ```
 
-Разделы: `templates`, `materials`, `textures`, `models`, `audio`, `vfx`, `ui`, `scripts`, `plugins`,
+Разделы: `templates`, `materials`, `textures`, `models`, `characters`, `scenes`, `audio`, `vfx`, `ui`, `scripts`, `plugins`,
 `tools`. Тексты в манифестах — на английском (`title`, `summary`, `description`), переводы — `title-ru`,
 `summary-de` и так далее.
 

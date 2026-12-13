@@ -31,7 +31,7 @@ index.json               catégories et {id, category, path} de chaque paquet pu
   files/                 le contenu, seulement dans la pull request (jusqu’à 2 Go, fichiers jusqu’à 100 Mo)
 ```
 
-Catégories : `templates`, `materials`, `textures`, `models`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools`. Les textes des manifestes sont en anglais (`title`, `summary`, `description`) ; les traductions s’écrivent `title-ru`, `summary-de`, etc.
+Catégories : `templates`, `materials`, `textures`, `models`, `characters`, `scenes`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools`. Les textes des manifestes sont en anglais (`title`, `summary`, `description`) ; les traductions s’écrivent `title-ru`, `summary-de`, etc.
 
 Le contenu arrive dans la pull request (`files/`, jusqu’à 2 Go ; un fichier de plus de 100 Mo passe par `python3 tools/catalog.py upload <id> --repo vous/AIVERSE-PACKAGES`). Le propriétaire l’accepte avec le label `accept` au lieu de Merge : les fichiers deviennent l’archive de la release et le paquet arrive dans `main` sans eux, ils n’entrent donc jamais dans l’historique du dépôt.
 

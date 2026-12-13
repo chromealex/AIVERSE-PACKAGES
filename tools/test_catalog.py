@@ -143,7 +143,77 @@ def main():
         assert [e for e in catalog.check_all() if 'top-level' not in e] == []
         indexed = catalog.write_index({})
         assert {k: indexed['plugins'][0][k] for k in logos} == logos
+        # Author signatures live next to the listing and are copied into matching builds of the index.
+        catalog.write_json(plugin, listing)
+        sig = 'A' * 86 + '=='
+        signatures = plugin.parent / 'signatures.json'
+        build = listing['builds'][0]
+        catalog.write_json(signatures, {'schema': 1, 'builds': [
+            {k: build[k] for k in catalog.SIGNED_FIELDS} | {'signature': sig},
+            dict({k: build[k] for k in catalog.SIGNED_FIELDS}, version='0.9.0', signature=sig)]})
+        assert [e for e in catalog.check_all() if 'top-level' not in e] == []
+        assert catalog.write_index({})['plugins'][0]['builds'][0]['signature'] == sig
+        # A new archive (other digest) keeps no signature; the index is regenerated without it.
+        catalog.write_json(plugin, dict(listing, builds=[dict(build, sha256='1' * 64)]))
+        assert 'signature' not in catalog.write_index({})['plugins'][0]['builds'][0]
+        catalog.write_json(plugin, listing)
+        for bad in ({'schema': 1, 'builds': [{'signature': 'short'}]}, {'schema': 2, 'builds': []}, []):
+            catalog.write_json(signatures, bad)
+            assert any('signatures.json' in e for e in catalog.check_all()), bad
+        signatures.unlink()
+        catalog.write_json(plugin, dict(listing, builds=[dict(build, signature=sig)]))
+        assert any('signature' in e for e in catalog.check_all())
         plugin.unlink()
+
+        # Asset packs: typed provides, items present in files/, read-only mount content/packs/<id>
+        pack = root / 'characters' / 'demo-cast'
+        (pack / 'files' / 'looks').mkdir(parents=True)
+        (pack / 'files' / 'characters' / 'ann').mkdir(parents=True)
+        (pack / 'files' / 'looks' / 'ann.json').write_text('{"version": 1, "skin": {}}')
+        (pack / 'files' / 'characters' / 'ann' / 'model.glb').write_bytes(b'glTF')
+        (pack / 'files' / 'characters' / 'ann' / 'appearance.json').write_text('{}')
+        (pack / 'README.md').write_text('# cast')
+        (pack / 'preview.png').write_bytes(png(800, 450))
+        cast = dict(m, id='demo-cast', category='characters', license='CC0-1.0', install={'mount': 'content/packs/demo-cast'},
+                    provides={'looks': [{'id': 'ann', 'title': 'Ann', 'title-ru': 'Анна'}],
+                              'characters': [{'id': 'ann', 'title': 'Ann', 'look': 'ann'}]})
+        packerr = lambda: [e for e in catalog.check_all() if 'demo-cast' in e]
+        catalog.write_json(pack / catalog.MANIFEST, cast)
+        assert packerr() == [], packerr()
+        for patch in (dict(install={'mount': 'models/cast'}),
+                      dict(install={'mount': 'content/packs/demo-cast', 'mergeJson': [{'from': 'a', 'into': 'b'}]}),
+                      dict(provides={}), dict(provides={'gadgets': [{'id': 'x', 'title': 'X'}]}),
+                      dict(provides={'looks': [{'id': 'Bad Id', 'title': 'X'}]}),
+                      dict(provides={'looks': [{'id': 'bob', 'title': 'Bob'}]}),
+                      dict(provides={'looks': [{'id': 'ann', 'title': 'Ann', 'colour': 1}]}),
+                      dict(provides={'characters': [{'id': 'ann', 'title': 'Ann', 'look': 'nobody'}]}),
+                      dict(kind='source')):
+            catalog.write_json(pack / catalog.MANIFEST, dict(cast, **patch))
+            assert packerr(), patch
+        catalog.write_json(pack / catalog.MANIFEST, cast)
+        (pack / 'files' / 'run.sh').write_text('echo')
+        assert any('executables' in e for e in packerr())
+        (pack / 'files' / 'run.sh').unlink()
+        (pack / 'files' / 'looks' / 'ann.json').write_text('{"texture": "../../secret.png"}')
+        assert any('inside the project' in e for e in packerr())
+        (pack / 'files' / 'looks' / 'ann.json').write_text('{"version": 1}')
+        # scenes: the map document needs size and entities
+        scene = root / 'scenes' / 'demo-scenes'
+        (scene / 'files' / 'scenes' / 'glade').mkdir(parents=True)
+        (scene / 'files' / 'scenes' / 'glade' / 'map.json').write_text('{"name": "Glade"}')
+        (scene / 'README.md').write_text('# scenes')
+        (scene / 'preview.png').write_bytes(png(800, 450))
+        catalog.write_json(scene / catalog.MANIFEST, dict(m, id='demo-scenes', category='scenes',
+                           install={'mount': 'content/packs/demo-scenes'},
+                           provides={'scenes': [{'id': 'glade', 'title': 'Glade'}]}))
+        assert any('needs "size"' in e for e in catalog.check_all())
+        (scene / 'files' / 'scenes' / 'glade' / 'map.json').write_text('{"name": "Glade", "size": [8, 8], "entities": []}')
+        assert [e for e in catalog.check_all() if 'demo-' in e and 'top-level' not in e] == []
+        z = catalog.build_zip(pack, cast, root / 'out3')
+        info = {'url': 'https://x/c.zip', 'sha256': catalog.sha256_file(z), 'size': z.stat().st_size, 'minEngine': '2.2.0'}
+        rows = {r['id']: r for r in catalog.write_index({'demo-cast': info})['packages']}
+        assert rows['demo-cast']['counts'] == {'characters': 1, 'looks': 1}, rows['demo-cast']
+        assert 'counts' not in rows['demo-mats']
     print('catalog self-test: ok')
 
 

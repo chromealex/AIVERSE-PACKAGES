@@ -55,6 +55,8 @@ CATEGORIES = {
     'materials': {'title': 'Materials', 'title-ru': 'Материалы'},
     'textures': {'title': 'Textures', 'title-ru': 'Текстуры'},
     'models': {'title': 'Models', 'title-ru': 'Модели'},
+    'characters': {'title': 'Characters (VIVID)', 'title-ru': 'Персонажи (VIVID)'},
+    'scenes': {'title': 'Scenes', 'title-ru': 'Сцены'},
     'audio': {'title': 'Sound and music', 'title-ru': 'Звук и музыка'},
     'vfx': {'title': 'Effects', 'title-ru': 'Эффекты'},
     'ui': {'title': 'Interface', 'title-ru': 'Интерфейс'},
@@ -84,6 +86,19 @@ ALLOWED = set(REQUIRED) | set(TEXT_FIELDS) | {
     'viewer', 'official'}
 OFFICIAL_AUTHOR = 'AIVERSE'   # "official": true marks packages of the AIVERSE authors (start-screen templates)
 PAGES = os.environ.get('CATALOG_PAGES', 'https://chromealex.github.io/AIVERSE-PACKAGES')
+# Asset packs (characters, scenes): typed "provides" so Studio shows each item where it belongs. A pack is a
+# read-only library installed into content/packs/<id>/; editing an item makes a local copy in the project.
+PACK_CATEGORIES = ('characters', 'scenes')
+PACK_TYPES = {  # provides key -> files of one item inside the payload ({id} = item id)
+    'looks': ('looks/{id}.json',),
+    'characters': ('characters/{id}/model.glb', 'characters/{id}/appearance.json'),
+    'wardrobe': ('wardrobe/{id}/item.json',),
+    'scenes': ('scenes/{id}/map.json',),
+    'prefabs': ('prefabs/{id}.json',),
+    'environments': ('environments/{id}.json',),
+}
+PACK_ITEM_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{0,62}$')
+PACK_ITEM_KEYS = {'id', 'title', 'look', 'slot', 'thumbnail'} | {'title-' + l for l in LANGS}
 MATERIAL_MAPS = ('texture', 'normalMap', 'metallicRoughnessMap', 'occlusionMap', 'emissiveMap')
 
 
@@ -229,6 +244,7 @@ def check_package(folder: Path, m: dict, seen: dict, index: dict) -> list[str]:
                 if not isinstance(it, dict) or not (it.get('model') or it.get('id')):
                     err.append(f'{where}: viewer.items entries are {{"id" or "model", "title", "title-<lang>"}}')
                     break
+    err += check_pack(where, folder, m)
     if not (folder / 'README.md').is_file():
         err.append(f'{where}: README.md is required (what it is, how to use it, licence and origin)')
     names = previews(folder, m)
@@ -297,6 +313,100 @@ def check_package(folder: Path, m: dict, seen: dict, index: dict) -> list[str]:
     return err
 
 
+def check_pack(where: str, folder: Path, m: dict) -> list[str]:
+    """Typed provides of an asset pack (characters / scenes); other categories keep free-form provides."""
+    if m['category'] not in PACK_CATEGORIES:
+        return []
+    err = []
+    want = f"content/packs/{m['id']}"
+    if m['kind'] != 'content':
+        err.append(f'{where}: an asset pack is a content package ("kind": "content")')
+    if (m.get('install') or {}).get('mount') != want:
+        err.append(f'{where}: an asset pack installs into install.mount "{want}"')
+    if (m.get('install') or {}).get('mergeJson'):
+        err.append(f'{where}: an asset pack does not merge JSON into project files (copies are made on demand)')
+    prov = m.get('provides')
+    if not isinstance(prov, dict) or not prov:
+        return err + [f'{where}: an asset pack lists its items in provides ({", ".join(PACK_TYPES)})']
+    files = set(payload_files(folder))
+    looks = set()
+    for kind, items in prov.items():
+        if kind not in PACK_TYPES and kind not in ('models', 'materials'):
+            err.append(f'{where}: provides.{kind}: unknown type (one of {", ".join(PACK_TYPES)}, models, materials)')
+            continue
+        if not isinstance(items, list) or not items:
+            err.append(f'{where}: provides.{kind} must be a non-empty list')
+            continue
+        if kind not in PACK_TYPES:
+            continue
+        ids = set()
+        for it in items:
+            if not isinstance(it, dict) or not PACK_ITEM_RE.match(str(it.get('id', ''))) or not it.get('title'):
+                err.append(f'{where}: provides.{kind} entries are {{"id": "a-z0-9_-", "title": ..., "title-<lang>"}}')
+                break
+            extra = set(it) - PACK_ITEM_KEYS
+            if extra:
+                err.append(f'{where}: provides.{kind}.{it["id"]}: unknown field(s) {", ".join(sorted(extra))}')
+            if it['id'] in ids:
+                err.append(f'{where}: provides.{kind}: duplicate id "{it["id"]}"')
+            ids.add(it['id'])
+            if kind == 'looks':
+                looks.add(it['id'])
+            if files:  # pull request with files/: every item must be there and readable
+                for pattern in PACK_TYPES[kind]:
+                    rel = pattern.format(id=it['id'])
+                    if rel not in files:
+                        err.append(f'{where}: provides.{kind}.{it["id"]}: files/{rel} is missing')
+                    elif rel.endswith('.json'):
+                        try:
+                            doc = json.loads((folder / 'files' / rel).read_text(encoding='utf-8'))
+                        except (ValueError, UnicodeDecodeError) as e:
+                            err.append(f'{where}: files/{rel}: not valid JSON ({e})')
+                            continue
+                        err += check_pack_json(where, kind, rel, doc, m['id'])
+                thumb = it.get('thumbnail')
+                if thumb and thumb not in files:
+                    err.append(f'{where}: provides.{kind}.{it["id"]}: thumbnail files/{thumb} is missing')
+    for it in prov.get('characters') or []:
+        if isinstance(it, dict) and it.get('look') and it['look'] not in looks:
+            err.append(f'{where}: provides.characters.{it.get("id")}: look "{it["look"]}" is not in provides.looks')
+    for rel in files:
+        if Path(rel).suffix.lower() in ('.exe', '.dll', '.so', '.dylib', '.sh', '.bat', '.cmd', '.ps1', '.py', '.js'):
+            err.append(f'{where}: files/{rel}: no executables or scripts in an asset pack')
+    return err
+
+
+def check_pack_json(where: str, kind: str, rel: str, doc, pack: str) -> list[str]:
+    """Shape checks that need no engine; the engine re-validates on install (HumanLookPreset, wardrobe, maps)."""
+    err = []
+    if not isinstance(doc, dict):
+        return [f'{where}: files/{rel}: must be a JSON object']
+    if kind == 'looks' and len(json.dumps(doc)) > 512 * 1024:
+        err.append(f'{where}: files/{rel}: a look is limited to 512 KB')
+    if kind == 'scenes':
+        for k in ('size', 'entities'):
+            if k not in doc:
+                err.append(f'{where}: files/{rel}: a scene map needs "{k}"')
+    if kind == 'wardrobe':
+        if not doc.get('asset') or not doc.get('slot'):
+            err.append(f'{where}: files/{rel}: a wardrobe item needs "asset" (glb inside the pack) and "slot"')
+    # every path a pack document names stays inside the project: no absolute paths or ".." segments
+    def walk(v):
+        if isinstance(v, dict):
+            for x in v.values():
+                yield from walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                yield from walk(x)
+        elif isinstance(v, str) and ('/' in v or '\\' in v) and not v.startswith(('http://', 'https://')):
+            yield v
+    for v in walk(doc):
+        if v.startswith('/') or '\\' in v or '..' in v.split('/') or re.match(r'^[A-Za-z]:', v):
+            err.append(f'{where}: files/{rel}: path "{v}" must be relative and stay inside the project')
+            break
+    return err
+
+
 # Plugin logo: a file of the plugin's own repository on raw.githubusercontent.com, pinned to a tag or commit
 # (one path segment, no "/" in the ref), SVG or PNG. No query, fragment, port, user info or dot segments.
 PLUGIN_LOGO_RE = re.compile(r'https://raw\.githubusercontent\.com/([\w-]+)/([\w.-]+)/([\w.-]+)/'
@@ -311,6 +421,28 @@ def plugin_logo_ok(url, repository: str) -> bool:
     if any(part in ('.', '..') for part in [name, ref] + path.split('/')):
         return False
     return f'https://github.com/{owner}/{name}'.lower() == repository.lower()
+
+
+# Author signature of one build (AIVERSE tools/studio-plugins/sign.py): base64 of a 64-byte Ed25519 signature.
+SIGNATURE_RE = re.compile(r'[A-Za-z0-9+/]{86}==', re.ASCII)
+SIGNED_FIELDS = ('version', 'target', 'sha256', 'size')
+
+
+def plugin_signatures(folder: Path, key: str) -> list[dict]:
+    """plugins/<id>/signatures.json: {"schema": 1, "builds": [{version, target, sha256, size, signature}]}, written by
+    `sign.py builds index.json <author> --into plugins`. Studio checks the signatures against the author keys it ships;
+    the catalog only checks the format, so a signature for an older archive simply stops being copied."""
+    path = folder / 'signatures.json'
+    if not path.exists():
+        return []
+    data = read_json(path)
+    rows = data.get('builds') if isinstance(data, dict) and data.get('schema') == 1 else None
+    if not isinstance(rows, list) or not all(
+            isinstance(r, dict) and isinstance(r.get('signature'), str) and SIGNATURE_RE.fullmatch(r['signature'])
+            and all(isinstance(r.get(k), str) for k in SIGNED_FIELDS[:3]) and type(r.get('size')) is int
+            for r in rows):
+        raise ValueError(f'plugins/{key}: invalid signatures.json')
+    return rows
 
 
 def studio_plugins():
@@ -350,6 +482,8 @@ def studio_plugins():
         require(isinstance(builds, list) and item.get('status') ==
                 ('released' if builds else 'development'), 'release state')
         targets = set()
+        signatures = plugin_signatures(path.parent, key)
+        require(not any(isinstance(b, dict) and 'signature' in b for b in builds), 'build signature (keep it in signatures.json)')
         for b in builds:
             require(isinstance(b, dict) and all(isinstance(b.get(k), str) and b[k]
                     for k in ('target', 'platform', 'version', 'archive', 'sha256')), 'build')
@@ -361,6 +495,9 @@ def studio_plugins():
             tag = 'v' + b['version']
             b['release'] = f'{repo}/releases/tag/{tag}'
             b['url'] = f"{repo}/releases/download/{tag}/{b['archive']}"
+            signed = next((r for r in signatures if all(r[k] == b.get(k) for k in SIGNED_FIELDS)), None)
+            if signed:
+                b['signature'] = signed['signature']
         rows[key] = item
 
     ordered = {}
@@ -658,6 +795,9 @@ def write_index(new_versions: dict) -> dict:
         row = {'id': m['id'], 'category': m['category'], 'path': folder.relative_to(ROOT).as_posix()}
         if m.get('official'):
             row['official'] = True   # the editor's start screen lists these without opening every package
+        if m['category'] in PACK_CATEGORIES and isinstance(m.get('provides'), dict):
+            # Studio's pack cards show what a pack holds without downloading every manifest
+            row['counts'] = {k: len(v) for k, v in sorted(m['provides'].items()) if isinstance(v, list)}
         out.append(row)
     index = {'schema': SCHEMA, 'repo': f'https://github.com/{REPO}', 'pages': PAGES,
              'languages': ['en', *LANGS],

@@ -34,7 +34,7 @@
 | `id` | unique, equals the folder name; lowercase letters, digits, `-` |
 | `version` | `MAJOR.MINOR.PATCH`; a published version is immutable |
 | `kind` | how the engine treats it: `content` (copied into a project), `template` (a new project is created from it), `source` (authoring sources, only fetched into the cache), `script`, `plugin`, `tool` |
-| `category` | catalog section, equals the parent folder: `templates`, `materials`, `textures`, `models`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools` |
+| `category` | catalog section, equals the parent folder: `templates`, `materials`, `textures`, `models`, `characters`, `scenes`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools` |
 | `title`, `summary`, `description` | texts of the website card in **English**; translations are `<key>-<lang>`: `title-ru`, `summary-zh-CN`, … with lang one of `ru`, `zh-CN`, `ja`, `ko`, `es`, `pt-BR`, `de`, `fr` (a missing translation shows the English text) |
 | `license` | SPDX id from the allowed list |
 | `minEngine` | oldest engine version the package works with |
@@ -49,6 +49,45 @@
 
 The archive (`<id>-<version>.zip`) holds `aiverse.package.json` at its root and the payload files;
 `tools/catalog.py` builds it reproducibly (fixed timestamps, sorted entries).
+
+## Asset packs (characters, scenes)
+
+An asset pack is a `content` package in the category `characters` (VIVID digital humans: looks, built
+characters, wardrobe) or `scenes` (ready scenes, prefabs, environments). It is installed as a **read-only
+library**: `install.mount` must be `content/packs/<id>`, it never merges JSON into project files, and Studio
+lists its items next to the project's own. Editing an item makes a local copy with a free name (a look goes to
+`human-looks/`, a character to `content/Characters/`, a scene to `maps/` and `game.json`); the pack itself stays
+as published, so `aiverse_pkg.py verify` and updates keep working. Paths inside pack documents are project
+relative (`content/packs/<id>/…`, or the mount of a dependency such as `materials/terrain/…`).
+
+`provides` is typed; every entry is `{"id", "title", "title-<lang>"…}` (`id`: `a-z0-9_-`), plus the fields below.
+With `files/` in a pull request, `catalog.py check` requires each item's files:
+
+| provides | Files in the payload | Extra fields |
+|---|---|---|
+| `looks` | `looks/<id>.json` (VIVID look preset, ≤ 512 KB), optional `looks/<id>.png` | `thumbnail` |
+| `characters` | `characters/<id>/model.glb`, `appearance.json`, optional `source.json` | `look` (an id in `looks`) |
+| `wardrobe` | `wardrobe/<id>/item.json` (`asset`, `slot`, bone or socket, masks) + its glb | `slot` |
+| `scenes` | `scenes/<id>/map.json` (`size`, `entities`, …), optional `thumb.jpg` | `thumbnail` |
+| `prefabs` | `prefabs/<id>.json` (an entity type: components, `view.model`) | |
+| `environments` | `environments/<id>.json` (sky, light, fog, post, water settings) | |
+| `models`, `materials` | as in other packages | |
+
+No executables or scripts in a pack. Characters must come from redistributable sources (for example the
+MakeHuman CC0 assets or your own models); exports of MetaHuman characters are not accepted, their licence
+forbids redistribution outside Unreal Engine. `index.json` repeats the item counts of a pack in `counts`
+(`{"looks": 12, "characters": 4}`) so cards need no manifest download.
+
+```json
+"category": "characters",
+"license": "CC0-1.0",
+"provides": {
+  "looks": [{"id": "office-woman-30", "title": "Office worker", "title-ru": "Офисная сотрудница"}],
+  "characters": [{"id": "office-woman-30", "title": "Office worker", "look": "office-woman-30"}]
+},
+"dependencies": {"vivid-base-body": "^1.0"},
+"install": {"mount": "content/packs/vivid-starter-cast"}
+```
 
 ## index.json and versions.json
 
@@ -97,6 +136,15 @@ its `plugins` array, with `preview` turned into an absolute URL and `url`/`relea
 | `logo` | optional plugin symbol for light backgrounds: an `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>.svg` or `.png` URL in the **same repository** as `repository`. Pin `<ref>` to a release tag or a commit (it is one path segment, so a branch with `/` is not accepted). No query string, fragment or `.`/`..` segments |
 | `logo-dark` | optional variant of `logo` for dark backgrounds, same rules; only together with `logo` |
 | `requires` | IDs of other plugins it needs; a released plugin may only require released ones |
+
+**Author signatures.** `plugins/<id>/signatures.json` (optional) holds the author's Ed25519 signature of each
+build: `{"schema": 1, "builds": [{"version", "target", "sha256", "size", "signature"}]}`. The index generation
+copies a signature into the build with the same version, target, sha256 and size, so regenerating `index.json`
+keeps it, and a new archive gets none until it is signed again. Do not put `signature` into `plugin.json`. Studio
+checks the signature against the author keys it ships (AIVERSE `tools/studio-plugins/verified-authors.json`); once
+those keys are listed, plugins with full access install only with a valid signature. The author writes the file with
+AIVERSE `tools/studio-plugins/sign.py builds index.json <github account> --into plugins --key <private key file>`
+after `index.json` lists the new build, and commits only `signatures.json` (never the private key).
 
 The logo is the plugin **symbol** from the AIVERSE brand pack (`AIVERSE/Plugins/`, brand guide
 pp. 6–7): the square SVG canvas of the plugin templates (`viewBox="-7 -43 86 86"`, the symbol fills

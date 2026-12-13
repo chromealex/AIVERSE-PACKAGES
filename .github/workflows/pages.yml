@@ -42,24 +42,31 @@ jobs:
           repository: chromealex/AIVERSE
           ref: ${{ env.ENGINE_REF }}
           path: engine
+          # Web configure registers a smoke target in tests/webgpu even without native tests.
           sparse-checkout: |
             /*
             !/docs/
             !/templates/
             !/examples/
-            !/tests/
           sparse-checkout-cone-mode: false
-      - name: Engine commit
+      - name: Engine revision and tested Emscripten version
         id: eng
-        run: echo "sha=$(git -C engine rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "sha=$(git -C engine rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          version=$(tr -d '\r' < engine/platform/web/emscripten-version.txt)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid engine Emscripten version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         id: viewer-cache
         with:
           path: _viewer
-          key: catalogview-${{ steps.eng.outputs.sha }}
+          key: catalogview-${{ steps.eng.outputs.sha }}-${{ steps.eng.outputs.version }}
       - uses: mymindstorm/setup-emsdk@v14
         if: steps.viewer-cache.outputs.cache-hit != 'true'
-        with: { version: 3.1.74 }
+        with: { version: '${{ steps.eng.outputs.version }}' }
       - name: Build viewer (WebAssembly)
         if: steps.viewer-cache.outputs.cache-hit != 'true'
         run: |

@@ -1,0 +1,20 @@
+{
+  "id": "vivid-actors",
+  "latest": "1.0.0",
+  "versions": {
+    "1.0.0": {
+      "url": "https://github.com/chromealex/AIVERSE-PACKAGES/releases/download/vivid-actors@1.0.0/vivid-actors-1.0.0.zip",
+      "sha256": "b5f726b16d5edcda107282694e6bb9e87a737ee8909301aa1f018813ce862f50",
+      "size": 171806931,
+      "minEngine": "4.1.0",
+      "files": 187,
+      "unpackedSize": 261806430
+    }
+  },
+  "previews": [
+    "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/characters/vivid-actors/preview.jpg",
+    "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/characters/vivid-actors/preview-2.jpg"
+  ],
+  "readme": "https://github.com/chromealex/AIVERSE-PACKAGES/blob/main/characters/vivid-actors/README.md",
+  "viewer": "https://chromealex.github.io/AIVERSE-PACKAGES/viewer/?src=../view/vivid-actors/1.0.0"
+}

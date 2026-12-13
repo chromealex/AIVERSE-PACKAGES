@@ -1,0 +1,19 @@
+{
+  "id": "vivid-heads",
+  "latest": "1.0.0",
+  "versions": {
+    "1.0.0": {
+      "url": "https://github.com/chromealex/AIVERSE-PACKAGES/releases/download/vivid-heads@1.0.0/vivid-heads-1.0.0.zip",
+      "sha256": "07ad1ce94eaca6ce0778f55279f641f34413c4cece6f418c7f30222354d497c4",
+      "size": 135146398,
+      "minEngine": "4.1.0",
+      "files": 175,
+      "unpackedSize": 161209596
+    }
+  },
+  "previews": [
+    "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/characters/vivid-heads/preview.jpg"
+  ],
+  "readme": "https://github.com/chromealex/AIVERSE-PACKAGES/blob/main/characters/vivid-heads/README.md",
+  "viewer": "https://chromealex.github.io/AIVERSE-PACKAGES/viewer/?src=../view/vivid-heads/1.0.0"
+}

@@ -31,7 +31,7 @@ index.json               カテゴリと、公開済みの各パッケージの 
   files/                 中身。pull request の中だけ（2 GB まで、ファイルは 100 MB まで）
 ```
 
-カテゴリ：`templates`、`materials`、`textures`、`models`、`audio`、`vfx`、`ui`、`scripts`、`plugins`、`tools`。マニフェストの文章は英語（`title`、`summary`、`description`）で、翻訳は `title-ru`、`summary-de` などです。
+カテゴリ：`templates`、`materials`、`textures`、`models`、`characters`、`scenes`、`audio`、`vfx`、`ui`、`scripts`、`plugins`、`tools`。マニフェストの文章は英語（`title`、`summary`、`description`）で、翻訳は `title-ru`、`summary-de` などです。
 
 中身は pull request で送ります（`files/`、2 GB まで。100 MB を超えるファイルは `python3 tools/catalog.py upload <id> --repo you/AIVERSE-PACKAGES` で）。オーナーは Merge の代わりにラベル `accept` で受け入れます。ファイルはリリースのアーカイブになり、パッケージはそれらを含まずに `main` に入るため、リポジトリの履歴には残りません。
 
