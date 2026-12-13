@@ -42,12 +42,12 @@ jobs:
           repository: chromealex/AIVERSE
           ref: ${{ env.ENGINE_REF }}
           path: engine
+          # Web configure registers a smoke target in tests/webgpu even without native tests.
           sparse-checkout: |
             /*
             !/docs/
             !/templates/
             !/examples/
-            !/tests/
           sparse-checkout-cone-mode: false
       - name: Engine revision and tested Emscripten version
         id: eng
