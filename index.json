@@ -68,6 +68,41 @@
   "plugins": [
     {
       "schema": 1,
+      "id": "genesis",
+      "title": "GENESIS SDK",
+      "repository": "https://github.com/chromealex/AIVERSE-SDK-GENESIS",
+      "logo": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-GENESIS/b384cd646d0a4c4a5028b48b73548fdb0b62d88b/brand/icon-on-light.svg",
+      "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-GENESIS/b384cd646d0a4c4a5028b48b73548fdb0b62d88b/brand/icon-on-dark.svg",
+      "status": "development",
+      "summary": {
+        "ru": "Меняйте гравитацию, освещение и состав атмосферы и наблюдайте, как отбор меняет пропорции дерева, оленя и человека. Сравните 3D-модели GLB и кадры PNG из AIVERSE.",
+        "en": "Vary gravity, light and atmospheric conditions to explore how selection changes the proportions of a tree, a deer and a human. Compare GLB models and PNG renders from AIVERSE.",
+        "de": "Verändere Schwerkraft, Licht und Atmosphäre und untersuche, wie Selektion die Proportionen von Baum, Hirsch und Mensch verändert. Vergleiche GLB-Modelle und PNG-Bilder aus AIVERSE.",
+        "es": "Cambia la gravedad, la luz y la atmósfera para observar cómo la selección modifica las proporciones de un árbol, un ciervo y una persona. Compara los modelos GLB y las imágenes PNG de AIVERSE.",
+        "fr": "Faites varier la gravité, la lumière et l’atmosphère pour observer comment la sélection modifie les proportions d’un arbre, d’un cerf et d’un humain. Comparez les modèles GLB et les rendus PNG d’AIVERSE.",
+        "pt-BR": "Varie a gravidade, a luz e a atmosfera para observar como a seleção muda as proporções de uma árvore, um cervo e uma pessoa. Compare modelos GLB e imagens PNG do AIVERSE.",
+        "ja": "重力、光、大気の条件を変えて、選択により樹木、鹿、人の体の比率がどう変わるかを観察します。AIVERSE の GLB モデルと PNG 画像を比較できます。",
+        "ko": "중력, 빛, 대기 조건을 바꾸고 선택에 따라 나무, 사슴, 사람의 비율이 어떻게 달라지는지 살펴보세요. AIVERSE의 GLB 모델과 PNG 렌더링을 비교할 수 있습니다.",
+        "zh-CN": "改变重力、光照和大气条件，观察选择作用如何改变树木、鹿和人的形态比例。比较 AIVERSE 的 GLB 模型和 PNG 渲染图。"
+      },
+      "note": {
+        "ru": "Прототип на C++ для игровых проектов. Использует заданные исходные виды. Генератор и примеры доступны на GitHub.",
+        "en": "C++ prototype for game projects with predefined lineages. Generator and examples on GitHub.",
+        "de": "C++-Prototyp für Spiele mit vorgegebenen Entwicklungslinien. Generator und Beispiele auf GitHub.",
+        "es": "Prototipo en C++ para juegos con linajes predefinidos. Generador y ejemplos en GitHub.",
+        "fr": "Prototype C++ pour les jeux avec des lignées prédéfinies. Générateur et exemples sur GitHub.",
+        "pt-BR": "Protótipo em C++ para jogos com linhagens predefinidas. Gerador e exemplos no GitHub.",
+        "ja": "既定の系統を使うゲーム向け C++ プロトタイプです。生成ツールと使用例は GitHub にあります。",
+        "ko": "미리 정해진 계통을 사용하는 게임용 C++ 프로토타입입니다. 생성기와 예제는 GitHub에서 확인하세요.",
+        "zh-CN": "使用预设谱系的游戏项目 C++ 原型。生成器和示例见 GitHub。"
+      },
+      "credit": "Tree Small 02 · Poly Haven / White-Tailed Deer, Man in T-Shirt and Jeans · Grab3D · CC0",
+      "preview": "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/plugins/genesis/preview.jpg",
+      "requires": [],
+      "builds": []
+    },
+    {
+      "schema": 1,
       "id": "medical-sdk",
       "title": "Medical SDK",
       "repository": "https://github.com/chromealex/AIVERSE-SDK-Medical",
