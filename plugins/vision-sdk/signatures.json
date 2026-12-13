@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "builds": [
+    {
+      "version": "0.7.40",
+      "target": "aiverse-panel-1",
+      "sha256": "598fbea8499786f27d4ee6169b2ac17af874b2aca6135551f488d79b38d146d2",
+      "size": 744460,
+      "signature": "dMRY5MC7+Ypijf/zV5xCwW8LMHKHyQtXfkZ+9Moy3lxKLyK0tpLOggzK6H5hRbcpozY8Yvjd4/nCJKbKYy2kAA=="
+    }
+  ]
+}

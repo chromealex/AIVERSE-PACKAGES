@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "builds": [
+    {
+      "version": "0.3.0",
+      "target": "aiverse-studio-plugin-1",
+      "sha256": "50c9595af75a2330bbc8b09769f23f140cc1abbaa56fb0cbfd73046850ee1c07",
+      "size": 81701,
+      "signature": "UIRP2y2HhI1GonDObDQAintjbgq9VSdjMyg/0H8WJYfPyiIPO1BZrhpYcM0sx5ajD/uJtEZN4womGOv/2dkxDg=="
+    },
+    {
+      "version": "0.3.0",
+      "target": "source",
+      "sha256": "9cb8932fcde9b8fb7d55c00677bdd0049dc7b95041198f4ecf7e81afbdc66007",
+      "size": 102071,
+      "signature": "gbOUDXzks9zCSQ47YSWAMn3HKT7VJGxEHqad602g4UYJk7+GazGmecuQKpRzhAm1IeH3JTeZjESFup4bMj4hAQ=="
+    }
+  ]
+}

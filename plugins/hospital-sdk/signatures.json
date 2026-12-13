@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "builds": [
+    {
+      "version": "0.2.0",
+      "target": "darwin-arm64",
+      "sha256": "e2d419e05dd0a6bcb9ebd8564b100cf64dc252a9f56a1f7ea0bdbb1615c70aba",
+      "size": 2802815,
+      "signature": "rJ/bWfEN4wyDRXCJjy4WP+lqY9w3MICk8AamibmFyaOv4Em7q/apyIwjiXjqvBkhuM+vjSVzrQZOKZZX2FrJBw=="
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "builds": [
+    {
+      "version": "0.2.0",
+      "target": "aiverse-studio-plugin-1",
+      "sha256": "dc8eef6bbc4c2b68f710afdb95af3075809f4f84504f3e92ea14b4cfe7e65afb",
+      "size": 64896,
+      "signature": "NQaiNM2sjTh70A6OgYxkPMMp6FK9y07PJMdYskRAZOrQyIza6wmK2qArO+LqQcsr3fObrog9q5vz9tqvOGgFCg=="
+    }
+  ]
+}
