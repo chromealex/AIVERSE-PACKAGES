@@ -1,0 +1,18 @@
+{
+  "id": "nature-scenes",
+  "latest": "1.0.0",
+  "versions": {
+    "1.0.0": {
+      "url": "https://github.com/chromealex/AIVERSE-PACKAGES/releases/download/nature-scenes@1.0.0/nature-scenes-1.0.0.zip",
+      "sha256": "b2501fc86e13e8d2549078170881bc525df4cbb0dae2f409863e56383862ddf3",
+      "size": 168812,
+      "minEngine": "4.1.0",
+      "files": 28,
+      "unpackedSize": 374524
+    }
+  },
+  "previews": [
+    "https://raw.githubusercontent.com/chromealex/AIVERSE-PACKAGES/main/scenes/nature-scenes/preview.jpg"
+  ],
+  "readme": "https://github.com/chromealex/AIVERSE-PACKAGES/blob/main/scenes/nature-scenes/README.md"
+}

@@ -401,6 +401,17 @@
       "official": true
     },
     {
+      "id": "nature-scenes",
+      "category": "scenes",
+      "path": "scenes/nature-scenes",
+      "official": true,
+      "counts": {
+        "environments": 3,
+        "prefabs": 18,
+        "scenes": 3
+      }
+    },
+    {
       "id": "ambersands",
       "category": "templates",
       "path": "templates/ambersands",
