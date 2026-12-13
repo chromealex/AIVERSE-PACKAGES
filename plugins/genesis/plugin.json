@@ -7,15 +7,15 @@
   "logo-dark": "https://raw.githubusercontent.com/chromealex/AIVERSE-SDK-GENESIS/b384cd646d0a4c4a5028b48b73548fdb0b62d88b/brand/icon-on-dark.svg",
   "status": "development",
   "summary": {
-    "ru": "Меняйте гравитацию, освещение и состав атмосферы и наблюдайте, как отбор меняет пропорции дерева, оленя и человека. Сравните 3D-модели GLB и кадры PNG из AIVERSE.",
-    "en": "Vary gravity, light and atmospheric conditions to explore how selection changes the proportions of a tree, a deer and a human. Compare GLB models and PNG renders from AIVERSE.",
-    "de": "Verändere Schwerkraft, Licht und Atmosphäre und untersuche, wie Selektion die Proportionen von Baum, Hirsch und Mensch verändert. Vergleiche GLB-Modelle und PNG-Bilder aus AIVERSE.",
-    "es": "Cambia la gravedad, la luz y la atmósfera para observar cómo la selección modifica las proporciones de un árbol, un ciervo y una persona. Compara los modelos GLB y las imágenes PNG de AIVERSE.",
-    "fr": "Faites varier la gravité, la lumière et l’atmosphère pour observer comment la sélection modifie les proportions d’un arbre, d’un cerf et d’un humain. Comparez les modèles GLB et les rendus PNG d’AIVERSE.",
-    "pt-BR": "Varie a gravidade, a luz e a atmosfera para observar como a seleção muda as proporções de uma árvore, um cervo e uma pessoa. Compare modelos GLB e imagens PNG do AIVERSE.",
-    "ja": "重力、光、大気の条件を変えて、選択により樹木、鹿、人の体の比率がどう変わるかを観察します。AIVERSE の GLB モデルと PNG 画像を比較できます。",
-    "ko": "중력, 빛, 대기 조건을 바꾸고 선택에 따라 나무, 사슴, 사람의 비율이 어떻게 달라지는지 살펴보세요. AIVERSE의 GLB 모델과 PNG 렌더링을 비교할 수 있습니다.",
-    "zh-CN": "改变重力、光照和大气条件，观察选择作用如何改变树木、鹿和人的形态比例。比较 AIVERSE 的 GLB 模型和 PNG 渲染图。"
+    "ru": "Как изменится жизнь на другой планете? Задайте условия среды и проследите, как доступность пищи и затраты энергии влияют на отбор из поколения в поколение. Сравните 3D-модели и изображения растений, животных и людей.",
+    "en": "How might life change on another planet? Set environmental conditions and explore how food availability and energy costs shape selection across generations. Compare 3D models and images of plants, animals and people.",
+    "de": "Wie könnte sich Leben auf einem anderen Planeten verändern? Lege die Umweltbedingungen fest und verfolge, wie Nahrungsangebot und Energiebedarf die Selektion über Generationen beeinflussen. Vergleiche 3D-Modelle und Bilder von Pflanzen, Tieren und Menschen.",
+    "es": "¿Cómo cambiaría la vida en otro planeta? Define el entorno y observa cómo el alimento disponible y el gasto de energía influyen en la selección a lo largo de generaciones. Compara modelos 3D e imágenes de plantas, animales y personas.",
+    "fr": "Comment la vie évoluerait-elle sur une autre planète ? Définissez le milieu et observez comment les ressources alimentaires et les dépenses énergétiques influencent la sélection au fil des générations. Comparez les modèles 3D et les images de plantes, d’animaux et d’humains.",
+    "pt-BR": "Como a vida mudaria em outro planeta? Defina as condições ambientais e observe como a oferta de alimento e o gasto de energia influenciam a seleção ao longo das gerações. Compare modelos 3D e imagens de plantas, animais e pessoas.",
+    "ja": "別の惑星で生命はどう変化するでしょうか。環境条件を設定し、食物の量やエネルギー消費が世代を重ねるごとに自然選択にどう影響するかを観察できます。植物、動物、人の3Dモデルと画像を比較してみましょう。",
+    "ko": "다른 행성에서 생명은 어떻게 달라질까요? 환경 조건을 설정하고 먹이의 양과 에너지 소모가 여러 세대에 걸쳐 자연 선택에 미치는 영향을 살펴보세요. 식물, 동물, 사람의 3D 모델과 이미지를 비교해 보세요.",
+    "zh-CN": "另一颗行星上的生命会如何演变？设置环境条件，观察食物供应和能量消耗如何影响一代代的自然选择。比较植物、动物和人类的三维模型与图像。"
   },
   "note": {
     "ru": "Прототип на C++ для игровых проектов. Использует заданные исходные виды. Генератор и примеры доступны на GitHub.",
@@ -28,7 +28,7 @@
     "ko": "미리 정해진 계통을 사용하는 게임용 C++ 프로토타입입니다. 생성기와 예제는 GitHub에서 확인하세요.",
     "zh-CN": "使用预设谱系的游戏项目 C++ 原型。生成器和示例见 GitHub。"
   },
-  "credit": "Tree Small 02 · Poly Haven / White-Tailed Deer, Man in T-Shirt and Jeans · Grab3D · CC0",
+  "credit": "Poly Haven · Grab3D · CC0 · AIVERSE GENESIS SDK",
   "preview": "preview.jpg",
   "requires": [],
   "builds": []
