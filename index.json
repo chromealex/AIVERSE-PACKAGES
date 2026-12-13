@@ -297,6 +297,26 @@
   ],
   "packages": [
     {
+      "id": "vivid-actors",
+      "category": "characters",
+      "path": "characters/vivid-actors",
+      "official": true,
+      "counts": {
+        "looks": 14,
+        "models": 86
+      }
+    },
+    {
+      "id": "vivid-heads",
+      "category": "characters",
+      "path": "characters/vivid-heads",
+      "official": true,
+      "counts": {
+        "looks": 14,
+        "models": 86
+      }
+    },
+    {
       "id": "terrain-pbr",
       "category": "materials",
       "path": "materials/terrain-pbr",
