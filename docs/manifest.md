@@ -98,6 +98,15 @@ its `plugins` array, with `preview` turned into an absolute URL and `url`/`relea
 | `logo-dark` | optional variant of `logo` for dark backgrounds, same rules; only together with `logo` |
 | `requires` | IDs of other plugins it needs; a released plugin may only require released ones |
 
+**Author signatures.** `plugins/<id>/signatures.json` (optional) holds the author's Ed25519 signature of each
+build: `{"schema": 1, "builds": [{"version", "target", "sha256", "size", "signature"}]}`. The index generation
+copies a signature into the build with the same version, target, sha256 and size, so regenerating `index.json`
+keeps it, and a new archive gets none until it is signed again. Do not put `signature` into `plugin.json`. Studio
+checks the signature against the author keys it ships (AIVERSE `tools/studio-plugins/verified-authors.json`); once
+those keys are listed, plugins with full access install only with a valid signature. The author writes the file with
+AIVERSE `tools/studio-plugins/sign.py builds index.json <github account> --into plugins --key <private key file>`
+after `index.json` lists the new build, and commits only `signatures.json` (never the private key).
+
 The logo is the plugin **symbol** from the AIVERSE brand pack (`AIVERSE/Plugins/`, brand guide
 pp. 6–7): the square SVG canvas of the plugin templates (`viewBox="-7 -43 86 86"`, the symbol fills
 about 80 % of it, e.g. `docs/brand/icon-on-light.svg` / `icon-on-dark.svg` of the plugin repository).

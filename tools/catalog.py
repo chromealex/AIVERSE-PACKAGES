@@ -313,6 +313,28 @@ def plugin_logo_ok(url, repository: str) -> bool:
     return f'https://github.com/{owner}/{name}'.lower() == repository.lower()
 
 
+# Author signature of one build (AIVERSE tools/studio-plugins/sign.py): base64 of a 64-byte Ed25519 signature.
+SIGNATURE_RE = re.compile(r'[A-Za-z0-9+/]{86}==', re.ASCII)
+SIGNED_FIELDS = ('version', 'target', 'sha256', 'size')
+
+
+def plugin_signatures(folder: Path, key: str) -> list[dict]:
+    """plugins/<id>/signatures.json: {"schema": 1, "builds": [{version, target, sha256, size, signature}]}, written by
+    `sign.py builds index.json <author> --into plugins`. Studio checks the signatures against the author keys it ships;
+    the catalog only checks the format, so a signature for an older archive simply stops being copied."""
+    path = folder / 'signatures.json'
+    if not path.exists():
+        return []
+    data = read_json(path)
+    rows = data.get('builds') if isinstance(data, dict) and data.get('schema') == 1 else None
+    if not isinstance(rows, list) or not all(
+            isinstance(r, dict) and isinstance(r.get('signature'), str) and SIGNATURE_RE.fullmatch(r['signature'])
+            and all(isinstance(r.get(k), str) for k in SIGNED_FIELDS[:3]) and type(r.get('size')) is int
+            for r in rows):
+        raise ValueError(f'plugins/{key}: invalid signatures.json')
+    return rows
+
+
 def studio_plugins():
     """Index only metadata. Binaries and release tags belong to the plugin repo."""
     rows = {}
@@ -350,6 +372,8 @@ def studio_plugins():
         require(isinstance(builds, list) and item.get('status') ==
                 ('released' if builds else 'development'), 'release state')
         targets = set()
+        signatures = plugin_signatures(path.parent, key)
+        require(not any(isinstance(b, dict) and 'signature' in b for b in builds), 'build signature (keep it in signatures.json)')
         for b in builds:
             require(isinstance(b, dict) and all(isinstance(b.get(k), str) and b[k]
                     for k in ('target', 'platform', 'version', 'archive', 'sha256')), 'build')
@@ -361,6 +385,9 @@ def studio_plugins():
             tag = 'v' + b['version']
             b['release'] = f'{repo}/releases/tag/{tag}'
             b['url'] = f"{repo}/releases/download/{tag}/{b['archive']}"
+            signed = next((r for r in signatures if all(r[k] == b.get(k) for k in SIGNED_FIELDS)), None)
+            if signed:
+                b['signature'] = signed['signature']
         rows[key] = item
 
     ordered = {}
