@@ -153,7 +153,8 @@
           "size": 7965515,
           "sha256": "83bee788e57e5f7713dddf3b3b2bb5c53443d04c62f5dab044d6e3bda607e59a",
           "release": "https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.3",
-          "url": "https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip"
+          "url": "https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip",
+          "signature": "DAaMfqKLUfHq4TVSGWVd/4qUEkLR85tpxro/lL5t3HQ1PoUFNSrQB7eDblfbPDobJIMafKRBZTIIpyloV7jRAw=="
         }
       ]
     },
@@ -200,7 +201,8 @@
           "size": 2802815,
           "sha256": "e2d419e05dd0a6bcb9ebd8564b100cf64dc252a9f56a1f7ea0bdbb1615c70aba",
           "release": "https://github.com/chromealex/AIVERSE-SDK-Hospital/releases/tag/v0.2.0",
-          "url": "https://github.com/chromealex/AIVERSE-SDK-Hospital/releases/download/v0.2.0/HospitalSDK-macOS-arm64.zip"
+          "url": "https://github.com/chromealex/AIVERSE-SDK-Hospital/releases/download/v0.2.0/HospitalSDK-macOS-arm64.zip",
+          "signature": "rJ/bWfEN4wyDRXCJjy4WP+lqY9w3MICk8AamibmFyaOv4Em7q/apyIwjiXjqvBkhuM+vjSVzrQZOKZZX2FrJBw=="
         }
       ]
     },
@@ -244,7 +246,8 @@
           "size": 64896,
           "sha256": "dc8eef6bbc4c2b68f710afdb95af3075809f4f84504f3e92ea14b4cfe7e65afb",
           "release": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator/releases/tag/v0.2.0",
-          "url": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator/releases/download/v0.2.0/HumanCreator-0.2.0.zip"
+          "url": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator/releases/download/v0.2.0/HumanCreator-0.2.0.zip",
+          "signature": "NQaiNM2sjTh70A6OgYxkPMMp6FK9y07PJMdYskRAZOrQyIza6wmK2qArO+LqQcsr3fObrog9q5vz9tqvOGgFCg=="
         }
       ]
     },
@@ -289,7 +292,8 @@
           "size": 81701,
           "sha256": "50c9595af75a2330bbc8b09769f23f140cc1abbaa56fb0cbfd73046850ee1c07",
           "release": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/tag/v0.3.0",
-          "url": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/download/v0.3.0/SimulationSDK-0.3.0-studio.zip"
+          "url": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/download/v0.3.0/SimulationSDK-0.3.0-studio.zip",
+          "signature": "UIRP2y2HhI1GonDObDQAintjbgq9VSdjMyg/0H8WJYfPyiIPO1BZrhpYcM0sx5ajD/uJtEZN4womGOv/2dkxDg=="
         },
         {
           "platform": "Source · C++20, any OS",
@@ -299,7 +303,8 @@
           "size": 102071,
           "sha256": "9cb8932fcde9b8fb7d55c00677bdd0049dc7b95041198f4ecf7e81afbdc66007",
           "release": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/tag/v0.3.0",
-          "url": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/download/v0.3.0/AIVERSE-Simulation-SDK-0.3.0.zip"
+          "url": "https://github.com/chromealex/AIVERSE-Simulation-SDK/releases/download/v0.3.0/AIVERSE-Simulation-SDK-0.3.0.zip",
+          "signature": "gbOUDXzks9zCSQ47YSWAMn3HKT7VJGxEHqad602g4UYJk7+GazGmecuQKpRzhAm1IeH3JTeZjESFup4bMj4hAQ=="
         }
       ]
     },
@@ -344,7 +349,8 @@
           "sha256": "598fbea8499786f27d4ee6169b2ac17af874b2aca6135551f488d79b38d146d2",
           "size": 744460,
           "release": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/tag/v0.7.40",
-          "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.40/Vision-SDK-0.7.40.zip"
+          "url": "https://github.com/chromealex/AIVERSE-Vision-SDK/releases/download/v0.7.40/Vision-SDK-0.7.40.zip",
+          "signature": "dMRY5MC7+Ypijf/zV5xCwW8LMHKHyQtXfkZ+9Moy3lxKLyK0tpLOggzK6H5hRbcpozY8Yvjd4/nCJKbKYy2kAA=="
         }
       ]
     }
