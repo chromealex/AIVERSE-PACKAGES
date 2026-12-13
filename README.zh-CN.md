@@ -31,7 +31,7 @@ index.json               分类以及每个已发布软件包的 {id, category, 
   files/                 内容，只在 pull request 中（最多 2 GB，单个文件最多 100 MB）
 ```
 
-分类：`templates`、`materials`、`textures`、`models`、`audio`、`vfx`、`ui`、`scripts`、`plugins`、`tools`。清单中的文本为英文（`title`、`summary`、`description`），翻译写作 `title-ru`、`summary-de` 等。
+分类：`templates`、`materials`、`textures`、`models`、`characters`、`scenes`、`audio`、`vfx`、`ui`、`scripts`、`plugins`、`tools`。清单中的文本为英文（`title`、`summary`、`description`），翻译写作 `title-ru`、`summary-de` 等。
 
 内容随 pull request 提交（`files/`，最多 2 GB；超过 100 MB 的单个文件使用 `python3 tools/catalog.py upload <id> --repo you/AIVERSE-PACKAGES`）。所有者用标签 `accept` 代替 Merge 接受它：文件会变成发布归档，软件包在不含这些文件的情况下进入 `main`，因此它们不会进入仓库历史。
 

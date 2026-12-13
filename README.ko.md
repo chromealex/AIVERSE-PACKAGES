@@ -31,7 +31,7 @@ index.json               카테고리와 게시된 각 패키지의 {id, categor
   files/                 내용, pull request에만 (최대 2 GB, 파일은 최대 100 MB)
 ```
 
-카테고리: `templates`, `materials`, `textures`, `models`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools`. 매니페스트의 텍스트는 영어(`title`, `summary`, `description`)이고, 번역은 `title-ru`, `summary-de` 등입니다.
+카테고리: `templates`, `materials`, `textures`, `models`, `characters`, `scenes`, `audio`, `vfx`, `ui`, `scripts`, `plugins`, `tools`. 매니페스트의 텍스트는 영어(`title`, `summary`, `description`)이고, 번역은 `title-ru`, `summary-de` 등입니다.
 
 내용은 pull request로 보냅니다(`files/`, 최대 2 GB; 100 MB가 넘는 파일은 `python3 tools/catalog.py upload <id> --repo you/AIVERSE-PACKAGES`). 소유자는 Merge 대신 `accept` 레이블로 받아들입니다. 파일은 릴리스 아카이브가 되고 패키지는 파일 없이 `main`에 들어가므로 저장소 기록에 남지 않습니다.
 
