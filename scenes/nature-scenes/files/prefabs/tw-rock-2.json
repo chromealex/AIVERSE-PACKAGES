@@ -1,0 +1,19 @@
+{
+  "title": "Rock slab 2",
+  "name": "Rock slab",
+  "tags": [
+    "rock",
+    "nature"
+  ],
+  "structure": {
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  "countsForVictory": false,
+  "view": {
+    "model": "models/terraweave/rocks/rock-2.gltf",
+    "height": 0.6
+  }
+}

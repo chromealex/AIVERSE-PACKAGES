@@ -1,0 +1,169 @@
+{
+  "schema": 2,
+  "id": "nature-scenes",
+  "version": "1.0.0",
+  "kind": "content",
+  "category": "scenes",
+  "title": "Nature scenes",
+  "title-ru": "Природные сцены",
+  "summary": "Three ready 96x96 nature maps (alpine meadow, pine forest, rocky lake) on TerraWeave terrain, 18 tree and rock prefabs and three environments (day, dusk, overcast).",
+  "summary-ru": "Три готовые природные карты 96x96 (альпийский луг, сосновый лес, каменистое озеро) на рельефе TerraWeave, 18 префабов деревьев и камней и три окружения (день, вечер, пасмурно).",
+  "description": "Each scene is a TerraWeave heightfield with trees and rocks placed by the engine's scatter brush; the prefabs use the models of terraweave-trees and terraweave-rocks. Add a scene to a project with scene_add_from_pack (or Studio's Catalog): it becomes maps/<name>.json and the prefabs it uses join the project's rules types. Environments set lighting and the physical sky of any map.",
+  "description-ru": "Каждая сцена — рельеф TerraWeave с деревьями и камнями, расставленными кистью рассеивания движка; префабы используют модели terraweave-trees и terraweave-rocks. Сцена добавляется в проект через scene_add_from_pack (или «Каталог» в Studio): она становится maps/<имя>.json, а используемые префабы попадают в типы rules проекта. Окружения задают освещение и физическое небо любой карты.",
+  "license": "MIT",
+  "minEngine": "4.1.0",
+  "official": true,
+  "authors": [
+    "AIVERSE"
+  ],
+  "tags": [
+    "scenes",
+    "nature",
+    "terraweave",
+    "trees",
+    "rocks",
+    "maps"
+  ],
+  "provides": {
+    "scenes": [
+      {
+        "id": "alpine-meadow",
+        "title": "Alpine meadow",
+        "title-ru": "Альпийский луг",
+        "thumbnail": "scenes/alpine-meadow/thumb.jpg"
+      },
+      {
+        "id": "pine-forest",
+        "title": "Pine forest",
+        "title-ru": "Сосновый лес",
+        "thumbnail": "scenes/pine-forest/thumb.jpg"
+      },
+      {
+        "id": "rocky-lake",
+        "title": "Rocky lake",
+        "title-ru": "Каменистое озеро",
+        "thumbnail": "scenes/rocky-lake/thumb.jpg"
+      }
+    ],
+    "prefabs": [
+      {
+        "id": "tw-spruce",
+        "title": "Spruce",
+        "title-ru": "Ель"
+      },
+      {
+        "id": "tw-pine",
+        "title": "Pine",
+        "title-ru": "Сосна"
+      },
+      {
+        "id": "tw-fir",
+        "title": "Fir",
+        "title-ru": "Пихта"
+      },
+      {
+        "id": "tw-larch",
+        "title": "Larch",
+        "title-ru": "Лиственница"
+      },
+      {
+        "id": "tw-birch",
+        "title": "Birch",
+        "title-ru": "Берёза"
+      },
+      {
+        "id": "tw-willow",
+        "title": "Willow",
+        "title-ru": "Ива"
+      },
+      {
+        "id": "tw-rock-0",
+        "title": "Rounded rock 0",
+        "title-ru": "Округлый камень 0"
+      },
+      {
+        "id": "tw-rock-1",
+        "title": "Boulder 1",
+        "title-ru": "Валун 1"
+      },
+      {
+        "id": "tw-rock-2",
+        "title": "Rock slab 2",
+        "title-ru": "Каменная плита 2"
+      },
+      {
+        "id": "tw-rock-3",
+        "title": "Rock shard 3",
+        "title-ru": "Каменный осколок 3"
+      },
+      {
+        "id": "tw-rock-4",
+        "title": "Rounded rock 4",
+        "title-ru": "Округлый камень 4"
+      },
+      {
+        "id": "tw-rock-5",
+        "title": "Boulder 5",
+        "title-ru": "Валун 5"
+      },
+      {
+        "id": "tw-rock-6",
+        "title": "Rock slab 6",
+        "title-ru": "Каменная плита 6"
+      },
+      {
+        "id": "tw-rock-7",
+        "title": "Rock shard 7",
+        "title-ru": "Каменный осколок 7"
+      },
+      {
+        "id": "tw-rock-8",
+        "title": "Rounded rock 8",
+        "title-ru": "Округлый камень 8"
+      },
+      {
+        "id": "tw-rock-9",
+        "title": "Boulder 9",
+        "title-ru": "Валун 9"
+      },
+      {
+        "id": "tw-rock-10",
+        "title": "Rock slab 10",
+        "title-ru": "Каменная плита 10"
+      },
+      {
+        "id": "tw-rock-11",
+        "title": "Rock shard 11",
+        "title-ru": "Каменный осколок 11"
+      }
+    ],
+    "environments": [
+      {
+        "id": "day",
+        "title": "Clear day",
+        "title-ru": "Ясный день"
+      },
+      {
+        "id": "dusk",
+        "title": "Dusk",
+        "title-ru": "Вечер"
+      },
+      {
+        "id": "overcast",
+        "title": "Overcast",
+        "title-ru": "Пасмурно"
+      }
+    ]
+  },
+  "dependencies": {
+    "terrain-pbr": "^1.0",
+    "terraweave-rocks": "^1.0",
+    "terraweave-trees": "^1.0"
+  },
+  "install": {
+    "mount": "content/packs/nature-scenes"
+  },
+  "previews": [
+    "preview.jpg"
+  ]
+}

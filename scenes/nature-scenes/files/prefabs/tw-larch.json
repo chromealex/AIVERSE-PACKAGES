@@ -1,0 +1,19 @@
+{
+  "title": "Larch",
+  "name": "Larch",
+  "tags": [
+    "tree",
+    "nature"
+  ],
+  "structure": {
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  "countsForVictory": false,
+  "view": {
+    "model": "models/terraweave/trees/tree-3.gltf",
+    "height": 4.2
+  }
+}

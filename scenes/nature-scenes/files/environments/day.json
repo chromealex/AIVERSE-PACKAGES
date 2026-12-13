@@ -1,0 +1,52 @@
+{
+  "lighting": {
+    "time": 0.42,
+    "dayLength": 0,
+    "clouds": 0.2,
+    "sunDir": [
+      -0.6,
+      1.4,
+      0.45
+    ],
+    "fogDensity": 0.0006,
+    "day": {
+      "sun": [
+        1.0,
+        0.96,
+        0.88
+      ],
+      "sky": [
+        0.62,
+        0.72,
+        0.86
+      ],
+      "ground": [
+        0.36,
+        0.34,
+        0.28
+      ],
+      "fog": [
+        0.74,
+        0.82,
+        0.9
+      ],
+      "sunK": 1.1
+    }
+  },
+  "postfx": {
+    "hdr": "on",
+    "physicalSky": {
+      "enabled": true,
+      "clouds": true,
+      "godRays": true,
+      "cloudBase": 1500,
+      "cloudThickness": 1500,
+      "cloudScale": 2400,
+      "extinction": 0.003,
+      "haze": 1e-05,
+      "windX": 12,
+      "windZ": 4,
+      "coverage": 0.32
+    }
+  }
+}

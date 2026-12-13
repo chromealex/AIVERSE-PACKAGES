@@ -1,0 +1,19 @@
+{
+  "title": "Boulder 1",
+  "name": "Boulder",
+  "tags": [
+    "rock",
+    "nature"
+  ],
+  "structure": {
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  "countsForVictory": false,
+  "view": {
+    "model": "models/terraweave/rocks/rock-1.gltf",
+    "height": 1.3
+  }
+}

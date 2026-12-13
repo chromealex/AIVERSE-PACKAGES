@@ -1,0 +1,24 @@
+{
+  "lighting": {
+    "preset": "overcast",
+    "time": 0.5,
+    "dayLength": 0,
+    "fogDensity": 0.0018
+  },
+  "postfx": {
+    "hdr": "on",
+    "physicalSky": {
+      "enabled": true,
+      "clouds": true,
+      "godRays": true,
+      "cloudBase": 1500,
+      "cloudThickness": 1500,
+      "cloudScale": 2400,
+      "extinction": 0.004,
+      "haze": 1e-05,
+      "windX": 12,
+      "windZ": 4,
+      "coverage": 0.85
+    }
+  }
+}

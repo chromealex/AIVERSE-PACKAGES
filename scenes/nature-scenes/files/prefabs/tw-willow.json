@@ -1,0 +1,19 @@
+{
+  "title": "Willow",
+  "name": "Willow",
+  "tags": [
+    "tree",
+    "nature"
+  ],
+  "structure": {
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  "countsForVictory": false,
+  "view": {
+    "model": "models/terraweave/trees/tree-8.gltf",
+    "height": 3.4
+  }
+}

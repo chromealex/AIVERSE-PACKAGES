@@ -1,0 +1,19 @@
+{
+  "title": "Rock shard 3",
+  "name": "Rock shard",
+  "tags": [
+    "rock",
+    "nature"
+  ],
+  "structure": {
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  "countsForVictory": false,
+  "view": {
+    "model": "models/terraweave/rocks/rock-3.gltf",
+    "height": 1.4
+  }
+}
