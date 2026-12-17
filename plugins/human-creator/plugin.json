@@ -18,20 +18,20 @@
     "zh-CN": "以可安装 Studio 插件形式提供的 VIVID 数字人编辑器：创建并装扮角色，编辑面部、造型和材质。"
   },
   "note": {
-    "en": "Trusted Studio plugin for AIVERSE Studio 4.1.0 and newer (below 5.0), MIT. Since Studio 4.1 the Character Creator and VIVID Appearance windows ship only in this plugin. Uses VIVID heads from the vivid-heads and vivid-actors packs. The VIVID runtime and MCP stay in the engine.",
-    "ru": "Доверенный плагин для AIVERSE Studio 4.1.0 и новее (до 5.0), MIT. Начиная со Studio 4.1 окна Character Creator и VIVID Appearance есть только в этом плагине. Берёт головы VIVID из паков vivid-heads и vivid-actors. Рантайм VIVID и MCP остаются в движке.",
-    "de": "Vertrauenswürdiges Plugin für AIVERSE Studio 4.1.0 und neuer (unter 5.0), MIT. Seit Studio 4.1 gibt es die Fenster Character Creator und VIVID Appearance nur in diesem Plugin. Nutzt VIVID-Köpfe aus den Paketen vivid-heads und vivid-actors. VIVID-Laufzeit und MCP bleiben in der Engine.",
-    "es": "Plugin de confianza para AIVERSE Studio 4.1.0 o posterior (menor que 5.0), MIT. Desde Studio 4.1, las ventanas Character Creator y VIVID Appearance solo vienen en este plugin. Usa cabezas VIVID de los paquetes vivid-heads y vivid-actors. El runtime de VIVID y MCP siguen en el motor.",
-    "fr": "Plugin de confiance pour AIVERSE Studio 4.1.0 et plus (avant 5.0), MIT. Depuis Studio 4.1, les fenêtres Character Creator et VIVID Appearance ne sont fournies que par ce plugin. Utilise les têtes VIVID des paquets vivid-heads et vivid-actors. Le runtime VIVID et MCP restent dans le moteur.",
-    "pt-BR": "Plugin confiável para AIVERSE Studio 4.1.0 ou mais recente (abaixo de 5.0), MIT. Desde o Studio 4.1, as janelas Character Creator e VIVID Appearance vêm apenas neste plugin. Usa cabeças VIVID dos pacotes vivid-heads e vivid-actors. O runtime do VIVID e o MCP continuam no motor.",
-    "ja": "AIVERSE Studio 4.1.0 以降（5.0 未満）向けの信頼済みプラグイン、MIT。Studio 4.1 以降、Character Creator と VIVID Appearance ウィンドウはこのプラグインにのみ含まれます。vivid-heads と vivid-actors パックの VIVID ヘッドを使えます。VIVID ランタイムと MCP はエンジンに残ります。",
-    "ko": "AIVERSE Studio 4.1.0 이상(5.0 미만)용 신뢰 플러그인, MIT. Studio 4.1부터 Character Creator 및 VIVID Appearance 창은 이 플러그인에만 포함됩니다. vivid-heads 및 vivid-actors 팩의 VIVID 헤드를 사용합니다. VIVID 런타임과 MCP는 엔진에 남습니다.",
-    "zh-CN": "适用于 AIVERSE Studio 4.1.0 及以上（低于 5.0）的受信任插件，MIT 许可。自 Studio 4.1 起，Character Creator 和 VIVID Appearance 窗口只随本插件提供。可使用 vivid-heads 和 vivid-actors 包中的 VIVID 头部。VIVID 运行时和 MCP 仍在引擎中。"
+    "en": "Trusted Studio plugin for AIVERSE Studio 4.1.0 and newer (below 5.0), MIT. Since Studio 4.1 the Character Creator and VIVID Appearance windows ship only in this plugin. Uses VIVID heads from the vivid-heads and vivid-actors packs. The VIVID runtime and MCP stay in the engine. The planned build for Studio 5.0 is 0.2.1.",
+    "ru": "Доверенный плагин для AIVERSE Studio 4.1.0 и новее (до 5.0), MIT. Начиная со Studio 4.1 окна Character Creator и VIVID Appearance есть только в этом плагине. Берёт головы VIVID из паков vivid-heads и vivid-actors. Рантайм VIVID и MCP остаются в движке. Для Studio 5.0 готовится версия 0.2.1.",
+    "de": "Vertrauenswürdiges Plugin für AIVERSE Studio 4.1.0 und neuer (unter 5.0), MIT. Seit Studio 4.1 gibt es die Fenster Character Creator und VIVID Appearance nur in diesem Plugin. Nutzt VIVID-Köpfe aus den Paketen vivid-heads und vivid-actors. VIVID-Laufzeit und MCP bleiben in der Engine. Geplante Version für Studio 5.0 0.2.1.",
+    "es": "Plugin de confianza para AIVERSE Studio 4.1.0 o posterior (menor que 5.0), MIT. Desde Studio 4.1, las ventanas Character Creator y VIVID Appearance solo vienen en este plugin. Usa cabezas VIVID de los paquetes vivid-heads y vivid-actors. El runtime de VIVID y MCP siguen en el motor. Versión prevista para Studio 5.0 0.2.1.",
+    "fr": "Plugin de confiance pour AIVERSE Studio 4.1.0 et plus (avant 5.0), MIT. Depuis Studio 4.1, les fenêtres Character Creator et VIVID Appearance ne sont fournies que par ce plugin. Utilise les têtes VIVID des paquets vivid-heads et vivid-actors. Le runtime VIVID et MCP restent dans le moteur. Version prévue pour Studio 5.0 0.2.1.",
+    "pt-BR": "Plugin confiável para AIVERSE Studio 4.1.0 ou mais recente (abaixo de 5.0), MIT. Desde o Studio 4.1, as janelas Character Creator e VIVID Appearance vêm apenas neste plugin. Usa cabeças VIVID dos pacotes vivid-heads e vivid-actors. O runtime do VIVID e o MCP continuam no motor. Versão prevista para Studio 5.0 0.2.1.",
+    "ja": "AIVERSE Studio 4.1.0 以降（5.0 未満）向けの信頼済みプラグイン、MIT。Studio 4.1 以降、Character Creator と VIVID Appearance ウィンドウはこのプラグインにのみ含まれます。vivid-heads と vivid-actors パックの VIVID ヘッドを使えます。VIVID ランタイムと MCP はエンジンに残ります。 Studio 5.0 向けの予定バージョン 0.2.1。",
+    "ko": "AIVERSE Studio 4.1.0 이상(5.0 미만)용 신뢰 플러그인, MIT. Studio 4.1부터 Character Creator 및 VIVID Appearance 창은 이 플러그인에만 포함됩니다. vivid-heads 및 vivid-actors 팩의 VIVID 헤드를 사용합니다. VIVID 런타임과 MCP는 엔진에 남습니다. Studio 5.0 지원 예정 버전 0.2.1.",
+    "zh-CN": "适用于 AIVERSE Studio 4.1.0 及以上（低于 5.0）的受信任插件，MIT 许可。自 Studio 4.1 起，Character Creator 和 VIVID Appearance 窗口只随本插件提供。可使用 vivid-heads 和 vivid-actors 包中的 VIVID 头部。VIVID 运行时和 MCP 仍在引擎中。 计划用于 Studio 5.0 的版本为 0.2.1。"
   },
   "requires": [],
   "builds": [
     {
-      "platform": "AIVERSE Studio 4.1+ · any OS",
+      "platform": "AIVERSE Studio >=4.1.0 <5.0.0 · any OS",
       "target": "aiverse-studio-plugin-1",
       "version": "0.2.0",
       "archive": "HumanCreator-0.2.0.zip",
