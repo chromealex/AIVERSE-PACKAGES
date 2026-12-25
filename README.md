@@ -9,7 +9,7 @@ libraries, textures, project templates, models, sound, effects, scripts, native 
 The engine repository carries code and a minimal set of assets; everything here is downloaded only by
 the projects that need it.
 
-Browse it on the **[Catalog](https://chromealex.github.io/AIVERSE/catalog.html)** page of the engine
+Browse it on the **[Catalog](https://nemi.software/catalog.html)** page of the engine
 website: previews, descriptions and a 3D preview of every package.
 
 ## Use
@@ -50,6 +50,6 @@ The payload comes in the pull request (`files/`, up to 2 GB; a single file over 
 
 Pull requests only; the owner reviews and merges every change. Step by step:
 [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[instructions on the website](https://chromealex.github.io/AIVERSE/docs-packages.html#adding-your-package-to-the-catalog).
+[instructions on the website](https://nemi.software/docs-packages.html#adding-your-package-to-the-catalog).
 After the merge the `publish` workflow releases the version and writes `versions.json` and
 `index.json`; the engine and the website pick it up automatically.

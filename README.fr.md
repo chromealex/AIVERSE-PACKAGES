@@ -4,7 +4,7 @@
 
 Catalogue de contenu optionnel pour le moteur [AIVERSE](https://github.com/chromealex/AIVERSE) : bibliothèques de matériaux, textures, modèles de projet, modèles 3D, son, effets, scripts, plugins natifs et outils. Le dépôt du moteur contient le code et un minimum de ressources ; ce qui est ici n’est téléchargé que par les projets qui en ont besoin.
 
-Parcourez-le sur la page **[Catalog](https://chromealex.github.io/AIVERSE/catalog.html)** du site du moteur : aperçus, descriptions et aperçu 3D de chaque paquet.
+Parcourez-le sur la page **[Catalog](https://nemi.software/catalog.html)** du site du moteur : aperçus, descriptions et aperçu 3D de chaque paquet.
 
 ## Utilisation
 
@@ -37,4 +37,4 @@ Le contenu arrive dans la pull request (`files/`, jusqu’à 2 Go ; un fichier d
 
 ## Ajouter un paquet
 
-Uniquement par pull request ; le propriétaire relit et fusionne chaque changement. Pas à pas : [CONTRIBUTING.md](CONTRIBUTING.md) et les [instructions du site](https://chromealex.github.io/AIVERSE/docs-packages.html#adding-your-package-to-the-catalog). Après la fusion, le workflow `publish` publie la version et écrit `versions.json` et `index.json` ; le moteur et le site les récupèrent automatiquement.
+Uniquement par pull request ; le propriétaire relit et fusionne chaque changement. Pas à pas : [CONTRIBUTING.md](CONTRIBUTING.md) et les [instructions du site](https://nemi.software/docs-packages.html#adding-your-package-to-the-catalog). Après la fusion, le workflow `publish` publie la version et écrit `versions.json` et `index.json` ; le moteur et le site les récupèrent automatiquement.
