@@ -4,7 +4,7 @@
 
 Katalog mit optionalen Inhalten für die Engine [AIVERSE](https://github.com/chromealex/AIVERSE): Materialbibliotheken, Texturen, Projektvorlagen, Modelle, Sound, Effekte, Skripte, native Plugins und Werkzeuge. Das Engine-Repository enthält Code und nur wenige Assets; alles hier laden nur die Projekte herunter, die es brauchen.
 
-Durchsuchen Sie ihn auf der Seite **[Catalog](https://chromealex.github.io/AIVERSE/catalog.html)** der Engine-Website: Vorschaubilder, Beschreibungen und eine 3D-Vorschau jedes Pakets.
+Durchsuchen Sie ihn auf der Seite **[Catalog](https://nemi.software/catalog.html)** der Engine-Website: Vorschaubilder, Beschreibungen und eine 3D-Vorschau jedes Pakets.
 
 ## Verwendung
 
@@ -37,4 +37,4 @@ Der Inhalt kommt im Pull Request (`files/`, bis 2 GB; eine Datei über 100 MB ü
 
 ## Ein Paket hinzufügen
 
-Nur per Pull Request; der Eigentümer prüft und merged jede Änderung. Schritt für Schritt: [CONTRIBUTING.md](CONTRIBUTING.md) und die [Anleitung auf der Website](https://chromealex.github.io/AIVERSE/docs-packages.html#adding-your-package-to-the-catalog). Nach dem Merge veröffentlicht der Workflow `publish` die Version und schreibt `versions.json` und `index.json`; Engine und Website übernehmen das automatisch.
+Nur per Pull Request; der Eigentümer prüft und merged jede Änderung. Schritt für Schritt: [CONTRIBUTING.md](CONTRIBUTING.md) und die [Anleitung auf der Website](https://nemi.software/docs-packages.html#adding-your-package-to-the-catalog). Nach dem Merge veröffentlicht der Workflow `publish` die Version und schreibt `versions.json` und `index.json`; Engine und Website übernehmen das automatisch.

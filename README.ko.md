@@ -4,7 +4,7 @@
 
 [AIVERSE](https://github.com/chromealex/AIVERSE) 엔진용 추가 콘텐츠 카탈로그입니다: 머티리얼 라이브러리, 텍스처, 프로젝트 템플릿, 모델, 사운드, 이펙트, 스크립트, 네이티브 플러그인, 도구. 엔진 저장소에는 코드와 최소한의 에셋만 있고, 여기 있는 것은 필요한 프로젝트만 내려받습니다.
 
-엔진 웹사이트의 **[Catalog](https://chromealex.github.io/AIVERSE/catalog.html)** 페이지에서 둘러보세요: 패키지마다 미리보기, 설명, 3D 미리보기가 있습니다.
+엔진 웹사이트의 **[Catalog](https://nemi.software/catalog.html)** 페이지에서 둘러보세요: 패키지마다 미리보기, 설명, 3D 미리보기가 있습니다.
 
 ## 사용법
 
@@ -37,4 +37,4 @@ index.json               카테고리와 게시된 각 패키지의 {id, categor
 
 ## 패키지 추가
 
-pull request만 받습니다. 모든 변경은 소유자가 검토하고 병합합니다. 단계별 안내: [CONTRIBUTING.md](CONTRIBUTING.md)와 [웹사이트의 안내](https://chromealex.github.io/AIVERSE/docs-packages.html#adding-your-package-to-the-catalog). 병합 후 `publish` 워크플로가 버전을 릴리스하고 `versions.json`과 `index.json`을 작성하며, 엔진과 웹사이트가 자동으로 가져갑니다.
+pull request만 받습니다. 모든 변경은 소유자가 검토하고 병합합니다. 단계별 안내: [CONTRIBUTING.md](CONTRIBUTING.md)와 [웹사이트의 안내](https://nemi.software/docs-packages.html#adding-your-package-to-the-catalog). 병합 후 `publish` 워크플로가 버전을 릴리스하고 `versions.json`과 `index.json`을 작성하며, 엔진과 웹사이트가 자동으로 가져갑니다.

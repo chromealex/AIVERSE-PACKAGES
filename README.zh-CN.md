@@ -4,7 +4,7 @@
 
 [AIVERSE](https://github.com/chromealex/AIVERSE) 引擎的可选内容目录：材质库、纹理、项目模板、模型、声音、特效、脚本、原生插件和工具。引擎仓库只包含代码和最少的资源；这里的内容只由需要它的项目下载。
 
-在引擎网站的 **[Catalog](https://chromealex.github.io/AIVERSE/catalog.html)** 页面浏览目录：每个软件包都有预览图、说明和 3D 预览。
+在引擎网站的 **[Catalog](https://nemi.software/catalog.html)** 页面浏览目录：每个软件包都有预览图、说明和 3D 预览。
 
 ## 使用方法
 
@@ -37,4 +37,4 @@ index.json               分类以及每个已发布软件包的 {id, category, 
 
 ## 添加软件包
 
-只接受 pull request；每项更改都由所有者审核并合并。分步说明见 [CONTRIBUTING.md](CONTRIBUTING.md) 和[网站上的说明](https://chromealex.github.io/AIVERSE/docs-packages.html#adding-your-package-to-the-catalog)。合并后，`publish` 工作流会发布该版本并写入 `versions.json` 和 `index.json`；引擎和网站会自动获取。
+只接受 pull request；每项更改都由所有者审核并合并。分步说明见 [CONTRIBUTING.md](CONTRIBUTING.md) 和[网站上的说明](https://nemi.software/docs-packages.html#adding-your-package-to-the-catalog)。合并后，`publish` 工作流会发布该版本并写入 `versions.json` 和 `index.json`；引擎和网站会自动获取。

@@ -4,7 +4,7 @@
 
 [AIVERSE](https://github.com/chromealex/AIVERSE) エンジン向けの追加コンテンツのカタログです：マテリアルライブラリ、テクスチャ、プロジェクトテンプレート、モデル、サウンド、エフェクト、スクリプト、ネイティブプラグイン、ツール。エンジンのリポジトリにはコードと最小限のアセットだけを置き、ここにあるものは必要なプロジェクトだけがダウンロードします。
 
-エンジンのウェブサイトの **[Catalog](https://chromealex.github.io/AIVERSE/catalog.html)** ページで閲覧できます：各パッケージのプレビュー、説明、3D プレビュー。
+エンジンのウェブサイトの **[Catalog](https://nemi.software/catalog.html)** ページで閲覧できます：各パッケージのプレビュー、説明、3D プレビュー。
 
 ## 使い方
 
@@ -37,4 +37,4 @@ index.json               カテゴリと、公開済みの各パッケージの 
 
 ## パッケージを追加する
 
-受け付けるのは pull request のみで、すべての変更はオーナーがレビューしてマージします。手順は [CONTRIBUTING.md](CONTRIBUTING.md) と[ウェブサイトの説明](https://chromealex.github.io/AIVERSE/docs-packages.html#adding-your-package-to-the-catalog)を参照してください。マージ後、`publish` ワークフローがバージョンをリリースし、`versions.json` と `index.json` を書き込みます。エンジンとウェブサイトは自動的にそれを取り込みます。
+受け付けるのは pull request のみで、すべての変更はオーナーがレビューしてマージします。手順は [CONTRIBUTING.md](CONTRIBUTING.md) と[ウェブサイトの説明](https://nemi.software/docs-packages.html#adding-your-package-to-the-catalog)を参照してください。マージ後、`publish` ワークフローがバージョンをリリースし、`versions.json` と `index.json` を書き込みます。エンジンとウェブサイトは自動的にそれを取り込みます。
